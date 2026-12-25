@@ -216,10 +216,10 @@ async function forgot_password(email: string) {
 
 	const resetUILink = `${env.FRONTEND_URL}/reset-password?token=${resetToken}`;
 
-	sendEmail({
+	await sendEmail({
 		to: isUserExist.email,
 		subject: "Password Reset",
-		templateName: "forgetPassword",
+		templateName: "forget-password",
 		templateData: {
 			name: isUserExist.name,
 			resetUILink,
