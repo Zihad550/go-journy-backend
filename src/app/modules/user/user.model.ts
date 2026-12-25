@@ -46,12 +46,11 @@ const userSchema = new Schema<IUser, IUserModelType>(
 	},
 );
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
 	if (this.password) this.password = await argon2.hash(this.password);
-	next();
 });
 
-userSchema.pre("findOneAndUpdate", async function (next) {
+userSchema.pre("findOneAndUpdate", async function () {
 	const updateData = this.getUpdate() as Partial<IUser>;
 
 	if (updateData?.password) {
@@ -59,7 +58,6 @@ userSchema.pre("findOneAndUpdate", async function (next) {
 		updateData.password = hash;
 	}
 	this.setUpdate(updateData);
-	next();
 });
 
 userSchema.post("save", (doc, next) => {

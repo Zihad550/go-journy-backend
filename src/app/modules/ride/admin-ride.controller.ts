@@ -14,7 +14,7 @@ const getOverview = catchAsync(async (req, res) => {
 	});
 });
 
-const overrideStatus = catchAsync(async (req, res) => {
+const overrideStatus = catchAsync<{ id: string }>(async (req, res) => {
 	const { status: newStatus, reason } = req.body;
 	const data = await AdminRideServices.overrideStatus(
 		req.params.id,
@@ -30,7 +30,7 @@ const overrideStatus = catchAsync(async (req, res) => {
 	});
 });
 
-const assignDriver = catchAsync(async (req, res) => {
+const assignDriver = catchAsync<{ id: string }>(async (req, res) => {
 	const { driverId, reason } = req.body;
 	const data = await AdminRideServices.assignDriver(
 		req.params.id,
@@ -66,7 +66,7 @@ const getIssues = catchAsync(async (req, res) => {
 	});
 });
 
-const addNote = catchAsync(async (req, res) => {
+const addNote = catchAsync<{ id: string }>(async (req, res) => {
 	const { note } = req.body;
 	const data = await AdminRideServices.addNote(
 		req.params.id,
@@ -81,7 +81,7 @@ const addNote = catchAsync(async (req, res) => {
 	});
 });
 
-const getDriverHistory = catchAsync(async (req, res) => {
+const getDriverHistory = catchAsync<{ driverId: string }>(async (req, res) => {
 	const data = await AdminRideServices.getDriverHistory(
 		req.params.driverId,
 		req.query,
@@ -94,7 +94,7 @@ const getDriverHistory = catchAsync(async (req, res) => {
 	});
 });
 
-const forceDelete = catchAsync(async (req, res) => {
+const forceDelete = catchAsync<{ id: string }>(async (req, res) => {
 	const { reason } = req.body;
 	const data = await AdminRideServices.forceDelete(
 		req.params.id,

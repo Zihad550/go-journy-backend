@@ -66,7 +66,7 @@ async function register(payload: Partial<IUser>) {
 				// },
 				$addToSet: { auths: { provider: "credentials", providerId: email } },
 			},
-			{ new: true },
+			{ returnDocument: "after" },
 		);
 	} else
 		user = await User.create({

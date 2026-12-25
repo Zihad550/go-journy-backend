@@ -5,16 +5,18 @@ import sendResponse from "../../utils/send-response";
 import { PaymentServices } from "./payment.service";
 import { SSLServices } from "./ssl-commerz.service";
 
-const init_payment = catchAsync(async (req: Request, res: Response) => {
-	const rideId = req.params.rideId;
-	const result = await PaymentServices.init_payment(rideId);
-	sendResponse(res, {
-		statusCode: 201,
-		success: true,
-		message: "Payment initiated successfully",
-		data: result,
-	});
-});
+const init_payment = catchAsync<{ rideId: string }>(
+	async (req: Request<{ rideId: string }>, res: Response) => {
+		const rideId = req.params.rideId;
+		const result = await PaymentServices.init_payment(rideId);
+		sendResponse(res, {
+			statusCode: 201,
+			success: true,
+			message: "Payment initiated successfully",
+			data: result,
+		});
+	},
+);
 
 const success_payment = catchAsync(async (req: Request, res: Response) => {
 	const query = req.query;
@@ -65,8 +67,8 @@ const validate_payment = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
-const get_invoice_download_url = catchAsync(
-	async (req: Request, res: Response) => {
+const get_invoice_download_url = catchAsync<{ paymentId: string }>(
+	async (req: Request<{ paymentId: string }>, res: Response) => {
 		const { paymentId } = req.params;
 		const result = await PaymentServices.get_invoice_download_url(paymentId);
 		sendResponse(res, {
@@ -78,33 +80,37 @@ const get_invoice_download_url = catchAsync(
 	},
 );
 
-const hold_payment = catchAsync(async (req: Request, res: Response) => {
-	const { paymentId } = req.params;
-	const { rideId, driverId } = req.body;
-	const result = await PaymentServices.hold_payment(
-		paymentId,
-		rideId,
-		driverId,
-	);
-	sendResponse(res, {
-		statusCode: 200,
-		success: true,
-		message: "Payment held successfully",
-		data: result,
-	});
-});
+const hold_payment = catchAsync<{ paymentId: string }>(
+	async (req: Request<{ paymentId: string }>, res: Response) => {
+		const { paymentId } = req.params;
+		const { rideId, driverId } = req.body;
+		const result = await PaymentServices.hold_payment(
+			paymentId,
+			rideId,
+			driverId,
+		);
+		sendResponse(res, {
+			statusCode: 200,
+			success: true,
+			message: "Payment held successfully",
+			data: result,
+		});
+	},
+);
 
-const release_payment = catchAsync(async (req: Request, res: Response) => {
-	const { paymentId } = req.params;
-	const { rideId } = req.body;
-	const result = await PaymentServices.release_payment(paymentId, rideId);
-	sendResponse(res, {
-		statusCode: 200,
-		success: true,
-		message: "Payment released to driver successfully",
-		data: result,
-	});
-});
+const release_payment = catchAsync<{ paymentId: string }>(
+	async (req: Request<{ paymentId: string }>, res: Response) => {
+		const { paymentId } = req.params;
+		const { rideId } = req.body;
+		const result = await PaymentServices.release_payment(paymentId, rideId);
+		sendResponse(res, {
+			statusCode: 200,
+			success: true,
+			message: "Payment released to driver successfully",
+			data: result,
+		});
+	},
+);
 
 export const PaymentController = {
 	init_payment,

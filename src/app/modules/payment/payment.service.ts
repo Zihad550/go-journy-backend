@@ -43,7 +43,7 @@ async function success_payment(query: Record<string, string>) {
 		const updatedPayment = await Payment.findOneAndUpdate(
 			{ transactionId: query.transactionId },
 			{ status: PAYMENT_STATUS.PAID },
-			{ new: true, runValidators: true, session },
+			{ returnDocument: "after", runValidators: true, session },
 		);
 
 		if (!updatedPayment) {
@@ -117,7 +117,7 @@ async function fail_payment(query: Record<string, string>) {
 		const updatedPayment = await Payment.findOneAndUpdate(
 			{ transactionId: query.transactionId },
 			{ status: PAYMENT_STATUS.FAILED },
-			{ new: true, runValidators: true, session },
+			{ returnDocument: "after", runValidators: true, session },
 		);
 
 		await Ride.findByIdAndUpdate(
@@ -142,7 +142,7 @@ async function cancel_payment(query: Record<string, string>) {
 		const updatedPayment = await Payment.findOneAndUpdate(
 			{ transactionId: query.transactionId },
 			{ status: PAYMENT_STATUS.CANCELLED },
-			{ new: true, runValidators: true, session },
+			{ returnDocument: "after", runValidators: true, session },
 		);
 
 		await Ride.findByIdAndUpdate(
@@ -201,7 +201,7 @@ async function hold_payment(
 				driver: use_object_id(driverId),
 				heldAt: new Date(),
 			},
-			{ new: true, runValidators: true, session },
+			{ returnDocument: "after", runValidators: true, session },
 		);
 
 		// Update ride with payment held flag
@@ -259,7 +259,7 @@ async function release_payment(paymentId: string, rideId: string) {
 				status: PAYMENT_STATUS.RELEASED,
 				releasedAt: new Date(),
 			},
-			{ new: true, runValidators: true, session },
+			{ returnDocument: "after", runValidators: true, session },
 		);
 
 		// Update ride with payment released flag

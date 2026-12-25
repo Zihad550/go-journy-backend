@@ -20,7 +20,7 @@ async function update_user_status(userId: string, userStatus: IsActive) {
 	const updatedUser = await User.findOneAndUpdate(
 		{ _id: use_object_id(userId) },
 		{ isActive: userStatus },
-		{ new: true },
+		{ returnDocument: "after" },
 	);
 
 	// Handle driver status based on user status
@@ -28,7 +28,7 @@ async function update_user_status(userId: string, userStatus: IsActive) {
 		if (userStatus === IsActive.BLOCKED) {
 			// Block user: set driver to rejected and offline
 			await Driver.findOneAndUpdate(
-				{ _id: updatedUser.driver },
+				{ _id: use_object_id(updatedUser.driver) },
 				{
 					driverStatus: DriverStatusEnum.REJECTED,
 					availability: AvailabilityEnum.OFFLINE,
@@ -39,7 +39,7 @@ async function update_user_status(userId: string, userStatus: IsActive) {
 			const driver = await Driver.findById(updatedUser.driver);
 			if (driver && driver.driverStatus === DriverStatusEnum.APPROVED) {
 				await Driver.findOneAndUpdate(
-					{ _id: updatedUser.driver },
+					{ _id: use_object_id(updatedUser.driver) },
 					{ availability: AvailabilityEnum.ONLINE },
 				);
 			}
@@ -62,7 +62,7 @@ async function get_profile(user: IJwtPayload) {
 
 async function update_profile(user: IJwtPayload, payload: IUser) {
 	return await User.findOneAndUpdate({ _id: use_object_id(user.id) }, payload, {
-		new: true,
+		returnDocument: "after",
 	});
 }
 
@@ -79,7 +79,7 @@ async function update_user_by_id(
 		throw new AppError(status.FORBIDDEN, "Forbidden");
 
 	return await User.findOneAndUpdate({ _id: use_object_id(id) }, payload, {
-		new: true,
+		returnDocument: "after",
 	});
 }
 
@@ -99,7 +99,7 @@ async function delete_user_by_id(id: string) {
 
 	const deletedUser = await User.findOneAndDelete({ _id: use_object_id(id) });
 	if (deletedUser?.driver) {
-		await Driver.findOneAndDelete({ _id: deletedUser.driver });
+		await Driver.findOneAndDelete({ _id: use_object_id(deletedUser.driver) });
 	}
 	return deletedUser;
 }

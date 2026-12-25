@@ -1,20 +1,22 @@
 import type { NextFunction, Request, Response } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import status from "http-status";
 import jwt from "jsonwebtoken";
 import env from "../../../env";
 import AppError from "../../errors/app.error";
 import type IJwtPayload from "../../interfaces/jwt.interface";
 import { use_object_id } from "../../utils/use-object-id";
+import { DriverStatusEnum } from "../driver/driver.interface";
 import Driver from "../driver/driver.model";
 import Ride from "../ride/ride.model";
 import { RoleEnum } from "../user/user.interface";
 
 // Type for authenticated requests
-type AuthenticatedRequest = Request & {
-	user?: IJwtPayload;
-	driver?: any;
-};
+type AuthenticatedRequest<P = Record<string, string | string[]>> =
+	Request<P> & {
+		user?: IJwtPayload;
+		driver?: any;
+	};
 
 // Authentication middleware for location updates
 export const authenticate_location_update = async (
@@ -39,7 +41,7 @@ export const authenticate_location_update = async (
 		// Verify driver is approved
 		const driver = await Driver.findOne({
 			user: use_object_id(decoded.id),
-			driverStatus: "approved",
+			driverStatus: DriverStatusEnum.APPROVED,
 		});
 
 		if (!driver) {
@@ -125,7 +127,7 @@ export function validate_location_data(
 
 // Authorization middleware for ride-specific location access
 export const authorize_ride_access = async (
-	req: AuthenticatedRequest,
+	req: AuthenticatedRequest<{ rideId: string }>,
 	_res: Response,
 	next: NextFunction,
 ) => {
@@ -162,7 +164,7 @@ export const authorize_ride_access = async (
 
 // Authorization middleware for driver location access
 export const authorize_driver_access = async (
-	req: AuthenticatedRequest,
+	req: AuthenticatedRequest<{ driverId: string }>,
 	_res: Response,
 	next: NextFunction,
 ) => {

@@ -28,7 +28,7 @@ router.post(
 router.get(
 	"/drivers/location/:driverId",
 	auth(RoleEnum.RIDER, RoleEnum.DRIVER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN),
-	authorize_driver_access as RequestHandler,
+	authorize_driver_access as RequestHandler<{ driverId: string }>,
 	validateRequest(LocationValidation.driverLocationZodSchema),
 	LocationControllers.get_driver_location,
 );
@@ -37,7 +37,7 @@ router.get(
 router.get(
 	"/rides/:rideId/location-history",
 	auth(RoleEnum.RIDER, RoleEnum.DRIVER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN),
-	authorize_ride_access as RequestHandler,
+	authorize_ride_access as RequestHandler<{ rideId: string }>,
 	validateRequest(LocationValidation.rideLocationHistoryZodSchema),
 	LocationControllers.get_ride_location_history,
 );
@@ -46,7 +46,7 @@ router.get(
 router.post(
 	"/rides/:rideId/route",
 	auth(RoleEnum.RIDER, RoleEnum.DRIVER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN),
-	authorize_ride_access as RequestHandler,
+	authorize_ride_access as RequestHandler<{ rideId: string }>,
 	validateRequest(LocationValidation.rideRouteZodSchema),
 	validateRequest(LocationValidation.routeCalculationZodSchema),
 	LocationControllers.calculate_route,
@@ -55,7 +55,7 @@ router.post(
 router.get(
 	"/rides/:rideId/route",
 	auth(RoleEnum.RIDER, RoleEnum.DRIVER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN),
-	authorize_ride_access as RequestHandler,
+	authorize_ride_access as RequestHandler<{ rideId: string }>,
 	validateRequest(LocationValidation.rideRouteZodSchema),
 	LocationControllers.get_stored_route,
 );
@@ -64,7 +64,7 @@ router.get(
 router.post(
 	"/rides/:rideId/eta",
 	auth(RoleEnum.RIDER, RoleEnum.DRIVER, RoleEnum.ADMIN, RoleEnum.SUPER_ADMIN),
-	authorize_ride_access as RequestHandler,
+	authorize_ride_access as RequestHandler<{ rideId: string }>,
 	validateRequest(LocationValidation.rideRouteZodSchema),
 	validateRequest(LocationValidation.etaCalculationZodSchema),
 	LocationControllers.calculate_eta,

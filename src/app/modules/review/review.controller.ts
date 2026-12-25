@@ -18,7 +18,7 @@ const createReview = catchAsync(async (req, res) => {
 	});
 });
 
-const getReviewById = catchAsync(async (req, res) => {
+const getReviewById = catchAsync<{ id: string }>(async (req, res) => {
 	const { id } = req.params;
 	const result = await ReviewServices.getReviewById(
 		id,
@@ -33,7 +33,7 @@ const getReviewById = catchAsync(async (req, res) => {
 	});
 });
 
-const updateReview = catchAsync(async (req, res) => {
+const updateReview = catchAsync<{ id: string }>(async (req, res) => {
 	const { id } = req.params;
 	const result = await ReviewServices.updateReview(
 		id,
@@ -49,7 +49,7 @@ const updateReview = catchAsync(async (req, res) => {
 	});
 });
 
-const getDriverReviews = catchAsync(async (req, res) => {
+const getDriverReviews = catchAsync<{ driverId: string }>(async (req, res) => {
 	const { driverId } = req.params;
 	const { page = 1, limit = 10 } = req.query;
 
@@ -68,17 +68,19 @@ const getDriverReviews = catchAsync(async (req, res) => {
 	});
 });
 
-const getDriverReviewStats = catchAsync(async (req, res) => {
-	const { driverId } = req.params;
-	const result = await ReviewServices.getDriverReviewStats(driverId);
+const getDriverReviewStats = catchAsync<{ driverId: string }>(
+	async (req, res) => {
+		const { driverId } = req.params;
+		const result = await ReviewServices.getDriverReviewStats(driverId);
 
-	sendResponse(res, {
-		statusCode: status.OK,
-		success: true,
-		message: "Driver review statistics retrieved successfully",
-		data: result,
-	});
-});
+		sendResponse(res, {
+			statusCode: status.OK,
+			success: true,
+			message: "Driver review statistics retrieved successfully",
+			data: result,
+		});
+	},
+);
 
 const getRiderReviews = catchAsync(async (req, res) => {
 	const { page = 1, limit = 10 } = req.query;
@@ -97,7 +99,7 @@ const getRiderReviews = catchAsync(async (req, res) => {
 	});
 });
 
-const deleteReview = catchAsync(async (req, res) => {
+const deleteReview = catchAsync<{ id: string }>(async (req, res) => {
 	const { id } = req.params;
 	await ReviewServices.deleteReview(id, req.user as IJwtPayload);
 

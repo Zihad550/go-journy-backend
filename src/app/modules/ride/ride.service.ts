@@ -36,9 +36,8 @@ async function requestRide(payload: Partial<IRide>, user: IJwtPayload) {
 
 	const transactionId = get_transaction_id();
 
-	// Create payment record
+	// Create payment record (ride reference will be set after ride creation)
 	const payment = await Payment.create({
-		ride: null, // Will be set after ride creation
 		transactionId,
 		amount: payload.price,
 		status: PAYMENT_STATUS.UNPAID,
@@ -78,7 +77,7 @@ async function cancelRide(user: IJwtPayload, id: string) {
 	return await Ride.findOneAndUpdate(
 		{ _id: id },
 		{ $set: { status: RideStatusEnum.Cancelled } },
-		{ new: true },
+		{ returnDocument: "after" },
 	);
 }
 
@@ -121,7 +120,7 @@ async function manageRideStatus(
 	newStatus: RideStatusEnum,
 ) {
 	const filter = { _id: id };
-	const options = { new: true };
+	const options = { returnDocument: "after" as const };
 	const ride = await Ride.findOne(filter, { _id: 1, status: 1 });
 	if (!ride) throw new AppError(status.NOT_FOUND, "Ride not found!");
 	else if (ride.status === RideStatusEnum.Completed)
@@ -241,7 +240,7 @@ async function showInterest(user: IJwtPayload, id: string) {
 			user: user.id,
 			driverStatus: DriverStatusEnum.APPROVED,
 		},
-		{ driverStatus: 1, availability: 1 },
+		{ driverStatus: 1, availability: 1, user: 1 },
 	).populate("user", "isActive");
 
 	if (!driver) throw new AppError(status.NOT_FOUND, "Driver not found!");
@@ -281,7 +280,7 @@ async function showInterest(user: IJwtPayload, id: string) {
 	return await Ride.findOneAndUpdate(
 		{ _id: id },
 		{ $addToSet: { interestedDrivers: driver._id } },
-		{ new: true },
+		{ returnDocument: "after" },
 	);
 }
 
@@ -339,7 +338,7 @@ async function acceptDriver(
 				driver: use_object_id(driverId),
 				heldAt: new Date(),
 			},
-			{ new: true, runValidators: true },
+			{ returnDocument: "after", runValidators: true },
 		);
 	}
 
@@ -384,7 +383,7 @@ async function acceptDriver(
 				pickupTime: new Date(),
 			},
 		},
-		{ new: true },
+		{ returnDocument: "after" },
 	);
 
 	// Remove the driver from all other rides they showed interest in

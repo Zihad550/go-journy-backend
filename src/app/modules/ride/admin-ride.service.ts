@@ -144,7 +144,7 @@ async function overrideStatus(
 				},
 			},
 		},
-		{ new: true },
+		{ returnDocument: "after" },
 	).populate([
 		{ path: "rider", select: "name email" },
 		{
@@ -218,7 +218,7 @@ async function assignDriver(
 				},
 			},
 		},
-		{ new: true },
+		{ returnDocument: "after" },
 	).populate([
 		{ path: "rider", select: "name email" },
 		{
@@ -339,7 +339,7 @@ async function addNote(
 				},
 			},
 		},
-		{ new: true },
+		{ returnDocument: "after" },
 	).populate([
 		{ path: "rider", select: "name email" },
 		{

@@ -24,10 +24,10 @@ All API responses follow a consistent format:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Operation successful",
-  "data": {}
+	"success": true,
+	"statusCode": 200,
+	"message": "Operation successful",
+	"data": {}
 }
 ```
 
@@ -41,6 +41,7 @@ All API responses follow a consistent format:
 ## Recent Changes
 
 ### v1.1.2 - 2025-09-20
+
 - **DOCUMENTATION UPDATE**: Added complete Location API documentation (/location/* endpoints)
 - **DOCUMENTATION UPDATE**: Added complete Review API documentation (/reviews/* endpoints)
 - **DOCUMENTATION UPDATE**: Added comprehensive Admin Ride Management documentation (/rides/admin/* endpoints)
@@ -48,6 +49,7 @@ All API responses follow a consistent format:
 - **ENHANCEMENT**: Improved API documentation completeness and accuracy
 
 ### v1.1.1 - 2025-09-16
+
 - **SECURITY IMPROVEMENT**: Added authentication to payment endpoints
 - **DOCUMENTATION UPDATE**: Fixed analytics endpoint paths and user profile schema
 - **ENHANCEMENT**: Added comprehensive admin analytics endpoints documentation
@@ -55,6 +57,7 @@ All API responses follow a consistent format:
 - **FIX**: Corrected role references from USER to RIDER throughout documentation
 
 ### v1.1.0 - 2025-09-15
+
 - **NEW FEATURE**: Payment Hold/Release Flow Implementation
 - Added `HELD` and `RELEASED` payment statuses
 - New endpoints: `POST /payment/hold/{paymentId}` and `POST /payment/release/{paymentId}`
@@ -65,6 +68,7 @@ All API responses follow a consistent format:
 - Updated SSLCommerz integration for hold/release functionality
 
 ### v1.0.0 - 2025-09-14
+
 - **BREAKING CHANGE**: Removed `USER` and `GUIDE` roles, replaced with `RIDER` and `DRIVER`
 - Updated all authentication middleware and business logic
 - Frontend must update role references from `USER`/`GUIDE` to `RIDER`/`DRIVER`
@@ -88,11 +92,11 @@ Register a new user account.
 
 ```json
 {
-  "name": "John Doe",
-  "email": "john@example.com",
-  "phone": "+1234567890",
-  "password": "SecurePass123!",
-  "address": "123 Main St, City, Country"
+	"name": "John Doe",
+	"email": "john@example.com",
+	"phone": "+1234567890",
+	"password": "SecurePass123!",
+	"address": "123 Main St, City, Country"
 }
 ```
 
@@ -107,16 +111,16 @@ Register a new user account.
 
 ```json
 {
-  "success": true,
-  "statusCode": 201,
-  "message": "User registered successfully",
-  "data": {
-    "_id": "user_id",
-    "name": "John Doe",
-    "email": "john@example.com",
-    "role": "rider",
-    "accountStatus": "active"
-  }
+	"success": true,
+	"statusCode": 201,
+	"message": "User registered successfully",
+	"data": {
+		"_id": "user_id",
+		"name": "John Doe",
+		"email": "john@example.com",
+		"role": "rider",
+		"accountStatus": "active"
+	}
 }
 ```
 
@@ -128,8 +132,8 @@ Authenticate user and receive tokens.
 
 ```json
 {
-  "email": "john@example.com",
-  "password": "SecurePass123!"
+	"email": "john@example.com",
+	"password": "SecurePass123!"
 }
 ```
 
@@ -152,8 +156,8 @@ Change user password.
 
 ```json
 {
-  "oldPassword": "OldPass123!",
-  "newPassword": "NewPass123!"
+	"oldPassword": "OldPass123!",
+	"newPassword": "NewPass123!"
 }
 ```
 
@@ -165,7 +169,7 @@ Request password reset email.
 
 ```json
 {
-  "email": "john@example.com"
+	"email": "john@example.com"
 }
 ```
 
@@ -179,7 +183,7 @@ Reset password using reset token.
 
 ```json
 {
-  "newPassword": "NewPass123!"
+	"newPassword": "NewPass123!"
 }
 ```
 
@@ -209,8 +213,8 @@ Send OTP for email verification.
 
 ```json
 {
-  "email": "user@example.com",
-  "name": "John Doe"
+	"email": "user@example.com",
+	"name": "John Doe"
 }
 ```
 
@@ -218,9 +222,9 @@ Send OTP for email verification.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "OTP sent successfully"
+	"success": true,
+	"statusCode": 200,
+	"message": "OTP sent successfully"
 }
 ```
 
@@ -232,8 +236,8 @@ Verify OTP code for email verification.
 
 ```json
 {
-  "email": "user@example.com",
-  "otp": "123456"
+	"email": "user@example.com",
+	"otp": "123456"
 }
 ```
 
@@ -241,9 +245,9 @@ Verify OTP code for email verification.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Email verified successfully"
+	"success": true,
+	"statusCode": 200,
+	"message": "Email verified successfully"
 }
 ```
 
@@ -296,23 +300,23 @@ Get current user profile.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Profile retrieved successfully",
-  "data": {
-    "_id": "user_id",
-    "name": "John Doe",
-    "email": "john@example.com",
-    "phone": "+1234567890",
-    "role": "RIDER",
-    "isActive": "ACTIVE",
-    "isVerified": true,
-    "picture": "https://example.com/profile.jpg",
-    "address": "123 Main St, City, Country",
-    "driver": null,
-    "bookings": [],
-    "guides": []
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Profile retrieved successfully",
+	"data": {
+		"_id": "user_id",
+		"name": "John Doe",
+		"email": "john@example.com",
+		"phone": "+1234567890",
+		"role": "RIDER",
+		"isActive": "ACTIVE",
+		"isVerified": true,
+		"picture": "https://example.com/profile.jpg",
+		"address": "123 Main St, City, Country",
+		"driver": null,
+		"bookings": [],
+		"guides": []
+	}
 }
 ```
 
@@ -326,7 +330,7 @@ Update current user profile.
 
 ```json
 {
-  "name": "Updated Name"
+	"name": "Updated Name"
 }
 ```
 
@@ -373,16 +377,16 @@ PATCH /api/v1/users/block/64f1a2b3c4d5e6f7g8h9i0j1?status=active
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "User blocked successfully",
-  "data": {
-    "_id": "user_id",
-    "name": "John Doe",
-    "email": "john@example.com",
-    "isActive": "BLOCKED",
-    "role": "RIDER"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "User blocked successfully",
+	"data": {
+		"_id": "user_id",
+		"name": "John Doe",
+		"email": "john@example.com",
+		"isActive": "BLOCKED",
+		"role": "RIDER"
+	}
 }
 ```
 
@@ -396,9 +400,9 @@ Update user by ID (Admin only).
 
 ```json
 {
-  "name": "Updated Name",
-  "isActive": "BLOCKED",
-  "role": "ADMIN"
+	"name": "Updated Name",
+	"isActive": "BLOCKED",
+	"role": "ADMIN"
 }
 ```
 
@@ -428,44 +432,44 @@ Get comprehensive analytics and insights (Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Analytics retrieved successfully",
-  "data": {
-    "statusDistribution": [
-      {
-        "_id": "completed",
-        "count": 150
-      }
-    ],
-    "revenueAnalytics": {
-      "totalRevenue": 2500.50,
-      "totalRides": 150,
-      "averageRidePrice": 16.67
-    },
-    "trendData": [
-      {
-        "_id": {
-          "year": 2024,
-          "month": 1
-        },
-        "totalRides": 45,
-        "completedRides": 42,
-        "cancelledRides": 3,
-        "totalRevenue": 750.00
-      }
-    ],
-    "topDrivers": [
-      {
-        "totalRides": 25,
-        "completedRides": 24,
-        "totalEarnings": 400.00,
-        "completionRate": 96.0,
-        "driverName": "Jane Smith",
-        "driverEmail": "jane@example.com"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Analytics retrieved successfully",
+	"data": {
+		"statusDistribution": [
+			{
+				"_id": "completed",
+				"count": 150
+			}
+		],
+		"revenueAnalytics": {
+			"totalRevenue": 2500.5,
+			"totalRides": 150,
+			"averageRidePrice": 16.67
+		},
+		"trendData": [
+			{
+				"_id": {
+					"year": 2024,
+					"month": 1
+				},
+				"totalRides": 45,
+				"completedRides": 42,
+				"cancelledRides": 3,
+				"totalRevenue": 750.0
+			}
+		],
+		"topDrivers": [
+			{
+				"totalRides": 25,
+				"completedRides": 24,
+				"totalEarnings": 400.0,
+				"completionRate": 96.0,
+				"driverName": "Jane Smith",
+				"driverEmail": "jane@example.com"
+			}
+		]
+	}
 }
 ```
 
@@ -491,87 +495,87 @@ Get rider analytics (Rider only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Rider analytics retrieved successfully",
-  "data": {
-    "overview": {
-      "totalRides": 25,
-      "completedRides": 23,
-      "cancelledRides": 2,
-      "totalSpent": 425.50,
-      "averageRideCost": 18.50,
-      "completionRate": 92.0
-    },
-    "spendingTrends": [
-      {
-        "_id": {
-          "year": 2024,
-          "month": 1
-        },
-        "totalSpent": 125.50,
-        "rideCount": 7,
-        "averageCost": 17.93
-      }
-    ],
-    "favoriteLocations": {
-      "pickupLocations": [
-        {
-          "location": {
-            "lat": "23.8103",
-            "lng": "90.4125"
-          },
-          "count": 5
-        }
-      ],
-      "destinationLocations": [
-        {
-          "location": {
-            "lat": "23.7515",
-            "lng": "90.3753"
-          },
-          "count": 4
-        }
-      ]
-    },
-    "driverRatings": {
-      "averageRating": 4.5,
-      "totalReviews": 23,
-      "ratingDistribution": {
-        "1": 0,
-        "2": 1,
-        "3": 2,
-        "4": 8,
-        "5": 12
-      },
-      "recentReviews": [
-        {
-          "driverName": "Jane Smith",
-          "rating": 5,
-          "comment": "Excellent service!",
-          "createdAt": "2024-01-15T10:30:00Z"
-        }
-      ]
-    },
-    "rideHistory": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "price": 25.50,
-        "pickupLocation": {
-          "lat": "23.8103",
-          "lng": "90.4125"
-        },
-        "destination": {
-          "lat": "23.7515",
-          "lng": "90.3753"
-        },
-        "driverName": "Jane Smith",
-        "createdAt": "2024-01-15T09:00:00Z",
-        "completedAt": "2024-01-15T09:45:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Rider analytics retrieved successfully",
+	"data": {
+		"overview": {
+			"totalRides": 25,
+			"completedRides": 23,
+			"cancelledRides": 2,
+			"totalSpent": 425.5,
+			"averageRideCost": 18.5,
+			"completionRate": 92.0
+		},
+		"spendingTrends": [
+			{
+				"_id": {
+					"year": 2024,
+					"month": 1
+				},
+				"totalSpent": 125.5,
+				"rideCount": 7,
+				"averageCost": 17.93
+			}
+		],
+		"favoriteLocations": {
+			"pickupLocations": [
+				{
+					"location": {
+						"lat": "23.8103",
+						"lng": "90.4125"
+					},
+					"count": 5
+				}
+			],
+			"destinationLocations": [
+				{
+					"location": {
+						"lat": "23.7515",
+						"lng": "90.3753"
+					},
+					"count": 4
+				}
+			]
+		},
+		"driverRatings": {
+			"averageRating": 4.5,
+			"totalReviews": 23,
+			"ratingDistribution": {
+				"1": 0,
+				"2": 1,
+				"3": 2,
+				"4": 8,
+				"5": 12
+			},
+			"recentReviews": [
+				{
+					"driverName": "Jane Smith",
+					"rating": 5,
+					"comment": "Excellent service!",
+					"createdAt": "2024-01-15T10:30:00Z"
+				}
+			]
+		},
+		"rideHistory": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"price": 25.5,
+				"pickupLocation": {
+					"lat": "23.8103",
+					"lng": "90.4125"
+				},
+				"destination": {
+					"lat": "23.7515",
+					"lng": "90.3753"
+				},
+				"driverName": "Jane Smith",
+				"createdAt": "2024-01-15T09:00:00Z",
+				"completedAt": "2024-01-15T09:45:00Z"
+			}
+		]
+	}
 }
 ```
 
@@ -597,67 +601,67 @@ Get driver analytics (Driver only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver analytics retrieved successfully",
-  "data": {
-    "overview": {
-      "totalRides": 45,
-      "completedRides": 42,
-      "cancelledRides": 3,
-      "totalEarnings": 750.00,
-      "averageRideEarnings": 17.86,
-      "completionRate": 93.33
-    },
-    "earningsTrends": [
-      {
-        "_id": {
-          "year": 2024,
-          "month": 1
-        },
-        "totalEarnings": 750.00,
-        "rideCount": 45,
-        "averageEarnings": 16.67
-      }
-    ],
-    "riderRatings": {
-      "averageRating": 4.7,
-      "totalReviews": 42,
-      "ratingDistribution": {
-        "1": 0,
-        "2": 1,
-        "3": 2,
-        "4": 15,
-        "5": 24
-      },
-      "recentReviews": [
-        {
-          "riderName": "John Doe",
-          "rating": 5,
-          "comment": "Great driver, very professional!",
-          "createdAt": "2024-01-15T10:30:00Z"
-        }
-      ]
-    },
-    "rideHistory": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "price": 25.50,
-        "pickupLocation": {
-          "lat": "23.8103",
-          "lng": "90.4125"
-        },
-        "destination": {
-          "lat": "23.7515",
-          "lng": "90.3753"
-        },
-        "riderName": "John Doe",
-        "createdAt": "2024-01-15T09:00:00Z",
-        "completedAt": "2024-01-15T09:45:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver analytics retrieved successfully",
+	"data": {
+		"overview": {
+			"totalRides": 45,
+			"completedRides": 42,
+			"cancelledRides": 3,
+			"totalEarnings": 750.0,
+			"averageRideEarnings": 17.86,
+			"completionRate": 93.33
+		},
+		"earningsTrends": [
+			{
+				"_id": {
+					"year": 2024,
+					"month": 1
+				},
+				"totalEarnings": 750.0,
+				"rideCount": 45,
+				"averageEarnings": 16.67
+			}
+		],
+		"riderRatings": {
+			"averageRating": 4.7,
+			"totalReviews": 42,
+			"ratingDistribution": {
+				"1": 0,
+				"2": 1,
+				"3": 2,
+				"4": 15,
+				"5": 24
+			},
+			"recentReviews": [
+				{
+					"riderName": "John Doe",
+					"rating": 5,
+					"comment": "Great driver, very professional!",
+					"createdAt": "2024-01-15T10:30:00Z"
+				}
+			]
+		},
+		"rideHistory": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"price": 25.5,
+				"pickupLocation": {
+					"lat": "23.8103",
+					"lng": "90.4125"
+				},
+				"destination": {
+					"lat": "23.7515",
+					"lng": "90.3753"
+				},
+				"riderName": "John Doe",
+				"createdAt": "2024-01-15T09:00:00Z",
+				"completedAt": "2024-01-15T09:45:00Z"
+			}
+		]
+	}
 }
 ```
 
@@ -680,23 +684,24 @@ Get overview statistics for the admin dashboard.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Overview stats retrieved successfully",
-  "data": {
-    "totalUsers": 1250,
-    "totalDrivers": 85,
-    "totalRides": 3200,
-    "totalRevenue": 45678.50,
-    "activeDrivers": 42,
-    "completedRides": 2890,
-    "pendingRides": 156,
-    "cancelledRides": 154
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Overview stats retrieved successfully",
+	"data": {
+		"totalUsers": 1250,
+		"totalDrivers": 85,
+		"totalRides": 3200,
+		"totalRevenue": 45678.5,
+		"activeDrivers": 42,
+		"completedRides": 2890,
+		"pendingRides": 156,
+		"cancelledRides": 154
+	}
 }
 ```
 
 **Business Rules:**
+
 - Only admins and super admins can access
 - Returns aggregated statistics across the platform
 - All numbers should be current/live data
@@ -713,38 +718,39 @@ Get driver analytics and statistics.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver analytics retrieved successfully",
-  "data": {
-    "driversByStatus": {
-      "pending": 12,
-      "approved": 65,
-      "rejected": 8
-    },
-    "driversByAvailability": {
-      "online": 42,
-      "offline": 43
-    },
-    "topDriversByRides": [
-      {
-        "driverId": "driver_id_1",
-        "driverName": "John Smith",
-        "totalRides": 145,
-        "earnings": 2890.50
-      },
-      {
-        "driverId": "driver_id_2",
-        "driverName": "Jane Doe",
-        "totalRides": 132,
-        "earnings": 2640.00
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver analytics retrieved successfully",
+	"data": {
+		"driversByStatus": {
+			"pending": 12,
+			"approved": 65,
+			"rejected": 8
+		},
+		"driversByAvailability": {
+			"online": 42,
+			"offline": 43
+		},
+		"topDriversByRides": [
+			{
+				"driverId": "driver_id_1",
+				"driverName": "John Smith",
+				"totalRides": 145,
+				"earnings": 2890.5
+			},
+			{
+				"driverId": "driver_id_2",
+				"driverName": "Jane Doe",
+				"totalRides": 132,
+				"earnings": 2640.0
+			}
+		]
+	}
 }
 ```
 
 **Business Rules:**
+
 - Only admins and super admins can access
 - `driversByStatus` counts drivers by their approval status
 - `driversByAvailability` counts approved drivers by online/offline status
@@ -788,6 +794,7 @@ Get ride analytics and statistics.
 ```
 
 **Business Rules:**
+
 - Only admins and super admins can access
 - `ridesByStatus` counts rides by their current status
 - `ridesByTimeOfDay` aggregates ride requests by hour (0-23)
@@ -801,12 +808,14 @@ Get revenue trend data over time.
 **Authentication:** Required (admin, super_admin)
 
 **Query Parameters:**
+
 - `period` (optional): 'daily' | 'weekly' | 'monthly' (default: 'daily')
 - `days` (optional): number (default: 30)
 
 **Description:** Get revenue trend data over time
 
 **Request Example:**
+
 ```
 GET /analytics/admin/revenue-trend?period=daily&days=30
 ```
@@ -839,6 +848,7 @@ GET /analytics/admin/revenue-trend?period=daily&days=30
 ```
 
 **Business Rules:**
+
 - Only admins and super admins can access
 - Returns data for the specified period type
 - `days` parameter controls how far back to look (default 30 days)
@@ -868,49 +878,49 @@ Get all drivers (Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Drivers retrieved successfully",
-  "data": [
-    {
-      "_id": "driver_id_1",
-      "user": {
-        "_id": "user_id_1",
-        "name": "Jane Smith",
-        "email": "jane@example.com",
-        "phone": "+1234567890",
-        "accountStatus": "active"
-      },
-      "vehicle": {
-        "name": "Toyota Camry",
-        "model": "2020"
-      },
-      "experience": 5,
-      "availability": "online",
-      "driverStatus": "approved",
-      "createdAt": "2024-01-15T09:00:00Z",
-      "updatedAt": "2024-01-15T10:30:00Z"
-    },
-    {
-      "_id": "driver_id_2",
-      "user": {
-        "_id": "user_id_2",
-        "name": "Mike Johnson",
-        "email": "mike@example.com",
-        "phone": "+1234567891",
-        "accountStatus": "active"
-      },
-      "vehicle": {
-        "name": "Honda Accord",
-        "model": "2021"
-      },
-      "experience": 3,
-      "availability": "offline",
-      "driverStatus": "pending",
-      "createdAt": "2024-01-15T11:00:00Z",
-      "updatedAt": "2024-01-15T11:00:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Drivers retrieved successfully",
+	"data": [
+		{
+			"_id": "driver_id_1",
+			"user": {
+				"_id": "user_id_1",
+				"name": "Jane Smith",
+				"email": "jane@example.com",
+				"phone": "+1234567890",
+				"accountStatus": "active"
+			},
+			"vehicle": {
+				"name": "Toyota Camry",
+				"model": "2020"
+			},
+			"experience": 5,
+			"availability": "online",
+			"driverStatus": "approved",
+			"createdAt": "2024-01-15T09:00:00Z",
+			"updatedAt": "2024-01-15T10:30:00Z"
+		},
+		{
+			"_id": "driver_id_2",
+			"user": {
+				"_id": "user_id_2",
+				"name": "Mike Johnson",
+				"email": "mike@example.com",
+				"phone": "+1234567891",
+				"accountStatus": "active"
+			},
+			"vehicle": {
+				"name": "Honda Accord",
+				"model": "2021"
+			},
+			"experience": 3,
+			"availability": "offline",
+			"driverStatus": "pending",
+			"createdAt": "2024-01-15T11:00:00Z",
+			"updatedAt": "2024-01-15T11:00:00Z"
+		}
+	]
 }
 ```
 
@@ -924,49 +934,49 @@ Get all drivers (Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Drivers retrieved successfully",
-  "data": [
-    {
-      "_id": "driver_id_1",
-      "user": {
-        "_id": "user_id_1",
-        "name": "Jane Smith",
-        "email": "jane@example.com",
-        "phone": "+1234567890",
-        "accountStatus": "active"
-      },
-      "vehicle": {
-        "name": "Toyota Camry",
-        "model": "2020"
-      },
-      "experience": 5,
-      "availability": "online",
-      "driverStatus": "approved",
-      "createdAt": "2024-01-15T09:00:00Z",
-      "updatedAt": "2024-01-15T12:00:00Z"
-    },
-    {
-      "_id": "driver_id_2",
-      "user": {
-        "_id": "user_id_2",
-        "name": "Mike Johnson",
-        "email": "mike@example.com",
-        "phone": "+1234567891",
-        "accountStatus": "active"
-      },
-      "vehicle": {
-        "name": "Honda Accord",
-        "model": "2021"
-      },
-      "experience": 3,
-      "availability": "offline",
-      "driverStatus": "pending",
-      "createdAt": "2024-01-15T10:00:00Z",
-      "updatedAt": "2024-01-15T10:00:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Drivers retrieved successfully",
+	"data": [
+		{
+			"_id": "driver_id_1",
+			"user": {
+				"_id": "user_id_1",
+				"name": "Jane Smith",
+				"email": "jane@example.com",
+				"phone": "+1234567890",
+				"accountStatus": "active"
+			},
+			"vehicle": {
+				"name": "Toyota Camry",
+				"model": "2020"
+			},
+			"experience": 5,
+			"availability": "online",
+			"driverStatus": "approved",
+			"createdAt": "2024-01-15T09:00:00Z",
+			"updatedAt": "2024-01-15T12:00:00Z"
+		},
+		{
+			"_id": "driver_id_2",
+			"user": {
+				"_id": "user_id_2",
+				"name": "Mike Johnson",
+				"email": "mike@example.com",
+				"phone": "+1234567891",
+				"accountStatus": "active"
+			},
+			"vehicle": {
+				"name": "Honda Accord",
+				"model": "2021"
+			},
+			"experience": 3,
+			"availability": "offline",
+			"driverStatus": "pending",
+			"createdAt": "2024-01-15T10:00:00Z",
+			"updatedAt": "2024-01-15T10:00:00Z"
+		}
+	]
 }
 ```
 
@@ -980,11 +990,11 @@ Register as a driver (Rider only).
 
 ```json
 {
-  "vehicle": {
-    "name": "Toyota Camry",
-    "model": "2020"
-  },
-  "experience": 5
+	"vehicle": {
+		"name": "Toyota Camry",
+		"model": "2020"
+	},
+	"experience": 5
 }
 ```
 
@@ -1007,28 +1017,28 @@ Register as a driver (Rider only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver request sent successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "_id": "user_id",
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "phone": "+1234567890",
-      "accountStatus": "active"
-    },
-    "vehicle": {
-      "name": "Toyota Camry",
-      "model": "2020"
-    },
-    "experience": 5,
-    "availability": "offline",
-    "driverStatus": "pending",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T09:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver request sent successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"_id": "user_id",
+			"name": "Jane Smith",
+			"email": "jane@example.com",
+			"phone": "+1234567890",
+			"accountStatus": "active"
+		},
+		"vehicle": {
+			"name": "Toyota Camry",
+			"model": "2020"
+		},
+		"experience": 5,
+		"availability": "offline",
+		"driverStatus": "pending",
+		"createdAt": "2024-01-15T09:00:00Z",
+		"updatedAt": "2024-01-15T09:00:00Z"
+	}
 }
 ```
 
@@ -1048,27 +1058,27 @@ Get current driver profile.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver profile retrieved successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "phone": "+1234567890",
-      "accountStatus": "active"
-    },
-    "vehicle": {
-      "name": "Toyota Camry",
-      "model": "2020"
-    },
-    "experience": 5,
-    "availability": "online",
-    "driverStatus": "approved",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver profile retrieved successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"name": "Jane Smith",
+			"email": "jane@example.com",
+			"phone": "+1234567890",
+			"accountStatus": "active"
+		},
+		"vehicle": {
+			"name": "Toyota Camry",
+			"model": "2020"
+		},
+		"experience": 5,
+		"availability": "online",
+		"driverStatus": "approved",
+		"createdAt": "2024-01-15T09:00:00Z",
+		"updatedAt": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -1082,11 +1092,11 @@ Update driver profile.
 
 ```json
 {
-  "vehicle": {
-    "name": "Honda Accord",
-    "model": "2021"
-  },
-  "experience": 6
+	"vehicle": {
+		"name": "Honda Accord",
+		"model": "2021"
+	},
+	"experience": 6
 }
 ```
 
@@ -1106,26 +1116,26 @@ Update driver profile.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver information updated successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "accountStatus": "active"
-    },
-    "vehicle": {
-      "name": "Honda Accord",
-      "model": "2021"
-    },
-    "experience": 6,
-    "availability": "online",
-    "driverStatus": "approved",
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T11:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver information updated successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"name": "Jane Smith",
+			"email": "jane@example.com",
+			"accountStatus": "active"
+		},
+		"vehicle": {
+			"name": "Honda Accord",
+			"model": "2021"
+		},
+		"experience": 6,
+		"availability": "online",
+		"driverStatus": "approved",
+		"createdAt": "2024-01-15T09:00:00Z",
+		"updatedAt": "2024-01-15T11:00:00Z"
+	}
 }
 ```
 
@@ -1146,24 +1156,24 @@ Update driver profile.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver information updated successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "accountStatus": "active"
-    },
-    "vehicle": {
-      "name": "Honda Accord",
-      "model": "2021"
-    },
-    "experience": 6,
-    "availability": "online",
-    "driverStatus": "approved"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver information updated successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"name": "Jane Smith",
+			"email": "jane@example.com",
+			"accountStatus": "active"
+		},
+		"vehicle": {
+			"name": "Honda Accord",
+			"model": "2021"
+		},
+		"experience": 6,
+		"availability": "online",
+		"driverStatus": "approved"
+	}
 }
 ```
 
@@ -1181,7 +1191,7 @@ Approve/reject driver registration.
 
 ```json
 {
-  "driverStatus": "approved"
+	"driverStatus": "approved"
 }
 ```
 
@@ -1205,26 +1215,26 @@ Approve/reject driver registration.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver request updated successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "_id": "user_id",
-      "name": "Jane Smith",
-      "email": "jane@example.com"
-    },
-    "driverStatus": "approved",
-    "availability": "online",
-    "vehicle": {
-      "name": "Toyota Camry",
-      "model": "2020"
-    },
-    "experience": 5,
-    "createdAt": "2024-01-15T09:00:00Z",
-    "updatedAt": "2024-01-15T12:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver request updated successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"_id": "user_id",
+			"name": "Jane Smith",
+			"email": "jane@example.com"
+		},
+		"driverStatus": "approved",
+		"availability": "online",
+		"vehicle": {
+			"name": "Toyota Camry",
+			"model": "2020"
+		},
+		"experience": 5,
+		"createdAt": "2024-01-15T09:00:00Z",
+		"updatedAt": "2024-01-15T12:00:00Z"
+	}
 }
 ```
 
@@ -1244,15 +1254,15 @@ Get driver earnings summary from completed rides.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride info retrieved successfully",
-  "data": [
-    {
-      "_id": null,
-      "earnings": 125.5
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride info retrieved successfully",
+	"data": [
+		{
+			"_id": null,
+			"earnings": 125.5
+		}
+	]
 }
 ```
 
@@ -1268,7 +1278,7 @@ Update driver availability status.
 
 ```json
 {
-  "availability": "online"
+	"availability": "online"
 }
 ```
 
@@ -1287,23 +1297,23 @@ Update driver availability status.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver availability updated successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": {
-      "name": "Jane Smith",
-      "email": "jane@example.com"
-    },
-    "availability": "online",
-    "driverStatus": "approved",
-    "vehicle": {
-      "name": "Toyota Camry",
-      "model": "2020"
-    },
-    "experience": 5
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver availability updated successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": {
+			"name": "Jane Smith",
+			"email": "jane@example.com"
+		},
+		"availability": "online",
+		"driverStatus": "approved",
+		"vehicle": {
+			"name": "Toyota Camry",
+			"model": "2020"
+		},
+		"experience": 5
+	}
 }
 ```
 
@@ -1327,15 +1337,15 @@ Delete driver by ID.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver deleted successfully",
-  "data": {
-    "_id": "driver_id",
-    "user": "user_id",
-    "driverStatus": "approved",
-    "availability": "online"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver deleted successfully",
+	"data": {
+		"_id": "driver_id",
+		"user": "user_id",
+		"driverStatus": "approved",
+		"availability": "online"
+	}
 }
 ```
 
@@ -1361,53 +1371,53 @@ Get rides based on user role with populated driver and rider information.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride info retrieved successfully",
-  "data": [
-    {
-      "_id": "ride_id",
-      "rider": "rider_id",
-      "driver": {
-        "_id": "driver_id",
-        "user": {
-          "name": "Jane Smith",
-          "email": "jane@example.com"
-        },
-        "vehicle": {
-          "name": "Toyota Camry",
-          "model": "2020"
-        },
-        "experience": 5
-      },
-      "interestedDrivers": [
-        {
-          "_id": "interested_driver_id",
-          "user": {
-            "name": "Mike Johnson",
-            "email": "mike@example.com"
-          },
-          "vehicle": {
-            "name": "Honda Accord",
-            "model": "2021"
-          },
-          "experience": 3
-        }
-      ],
-      "status": "requested",
-      "pickupLocation": {
-        "lat": "40.7128",
-        "lng": "-74.0060"
-      },
-      "destination": {
-        "lat": "40.7589",
-        "lng": "-73.9851"
-      },
-      "price": 25.5,
-      "createdAt": "2024-01-15T10:00:00Z",
-      "updatedAt": "2024-01-15T10:05:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride info retrieved successfully",
+	"data": [
+		{
+			"_id": "ride_id",
+			"rider": "rider_id",
+			"driver": {
+				"_id": "driver_id",
+				"user": {
+					"name": "Jane Smith",
+					"email": "jane@example.com"
+				},
+				"vehicle": {
+					"name": "Toyota Camry",
+					"model": "2020"
+				},
+				"experience": 5
+			},
+			"interestedDrivers": [
+				{
+					"_id": "interested_driver_id",
+					"user": {
+						"name": "Mike Johnson",
+						"email": "mike@example.com"
+					},
+					"vehicle": {
+						"name": "Honda Accord",
+						"model": "2021"
+					},
+					"experience": 3
+				}
+			],
+			"status": "requested",
+			"pickupLocation": {
+				"lat": "40.7128",
+				"lng": "-74.0060"
+			},
+			"destination": {
+				"lat": "40.7589",
+				"lng": "-73.9851"
+			},
+			"price": 25.5,
+			"createdAt": "2024-01-15T10:00:00Z",
+			"updatedAt": "2024-01-15T10:05:00Z"
+		}
+	]
 }
 ```
 
@@ -1415,31 +1425,31 @@ Get rides based on user role with populated driver and rider information.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride info retrieved successfully",
-  "data": [
-    {
-      "_id": "ride_id",
-      "rider": {
-        "name": "John Doe",
-        "email": "john@example.com"
-      },
-      "driver": "driver_id",
-      "status": "requested",
-      "pickupLocation": {
-        "lat": "40.7128",
-        "lng": "-74.0060"
-      },
-      "destination": {
-        "lat": "40.7589",
-        "lng": "-73.9851"
-      },
-      "price": 25.5,
-      "createdAt": "2024-01-15T10:00:00Z",
-      "updatedAt": "2024-01-15T10:05:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride info retrieved successfully",
+	"data": [
+		{
+			"_id": "ride_id",
+			"rider": {
+				"name": "John Doe",
+				"email": "john@example.com"
+			},
+			"driver": "driver_id",
+			"status": "requested",
+			"pickupLocation": {
+				"lat": "40.7128",
+				"lng": "-74.0060"
+			},
+			"destination": {
+				"lat": "40.7589",
+				"lng": "-73.9851"
+			},
+			"price": 25.5,
+			"createdAt": "2024-01-15T10:00:00Z",
+			"updatedAt": "2024-01-15T10:05:00Z"
+		}
+	]
 }
 ```
 
@@ -1453,15 +1463,15 @@ Request a new ride (Rider only).
 
 ```json
 {
-  "pickupLocation": {
-    "lat": "40.7128",
-    "lng": "-74.0060"
-  },
-  "destination": {
-    "lat": "40.7589",
-    "lng": "-73.9851"
-  },
-  "price": 25.5
+	"pickupLocation": {
+		"lat": "40.7128",
+		"lng": "-74.0060"
+	},
+	"destination": {
+		"lat": "40.7589",
+		"lng": "-73.9851"
+	},
+	"price": 25.5
 }
 ```
 
@@ -1482,25 +1492,25 @@ Request a new ride (Rider only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride requested successfully",
-  "data": {
-    "_id": "ride_id",
-    "rider": "rider_id",
-    "status": "requested",
-    "pickupLocation": {
-      "lat": "40.7128",
-      "lng": "-74.0060"
-    },
-    "destination": {
-      "lat": "40.7589",
-      "lng": "-73.9851"
-    },
-    "price": 25.5,
-    "interestedDrivers": [],
-    "createdAt": "2024-01-15T10:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride requested successfully",
+	"data": {
+		"_id": "ride_id",
+		"rider": "rider_id",
+		"status": "requested",
+		"pickupLocation": {
+			"lat": "40.7128",
+			"lng": "-74.0060"
+		},
+		"destination": {
+			"lat": "40.7589",
+			"lng": "-73.9851"
+		},
+		"price": 25.5,
+		"interestedDrivers": [],
+		"createdAt": "2024-01-15T10:00:00Z"
+	}
 }
 ```
 
@@ -1527,14 +1537,14 @@ Show interest in a ride (Driver only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Interest shown successfully",
-  "data": {
-    "_id": "ride_id",
-    "interestedDrivers": ["driver_id_1", "driver_id_2"],
-    "status": "requested"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Interest shown successfully",
+	"data": {
+		"_id": "ride_id",
+		"interestedDrivers": ["driver_id_1", "driver_id_2"],
+		"status": "requested"
+	}
 }
 ```
 
@@ -1552,8 +1562,8 @@ Accept a specific driver for a ride (Rider only).
 
 ```json
 {
-  "driverId": "driver_object_id",
-  "paymentId": "payment_object_id"
+	"driverId": "driver_object_id",
+	"paymentId": "payment_object_id"
 }
 ```
 
@@ -1578,16 +1588,16 @@ Accept a specific driver for a ride (Rider only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver accepted successfully",
-  "data": {
-    "_id": "ride_id",
-    "status": "accepted",
-    "driver": "driver_id",
-    "pickupTime": "2024-01-15T10:30:00Z",
-    "paymentHeld": true
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver accepted successfully",
+	"data": {
+		"_id": "ride_id",
+		"status": "accepted",
+		"driver": "driver_id",
+		"pickupTime": "2024-01-15T10:30:00Z",
+		"paymentHeld": true
+	}
 }
 ```
 
@@ -1737,55 +1747,55 @@ Get specific ride information with populated driver and rider details.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride info retrieved successfully",
-  "data": {
-    "_id": "ride_id",
-    "rider": {
-      "name": "John Doe",
-      "email": "john@example.com"
-    },
-    "driver": {
-      "_id": "driver_id",
-      "user": {
-        "name": "Jane Smith",
-        "email": "jane@example.com"
-      },
-      "vehicle": {
-        "name": "Toyota Camry",
-        "model": "2020"
-      },
-      "experience": 5
-    },
-    "interestedDrivers": [
-      {
-        "_id": "interested_driver_id",
-        "user": {
-          "name": "Mike Johnson",
-          "email": "mike@example.com"
-        },
-        "vehicle": {
-          "name": "Honda Accord",
-          "model": "2021"
-        },
-        "experience": 3
-      }
-    ],
-    "status": "accepted",
-    "pickupLocation": {
-      "lat": "40.7128",
-      "lng": "-74.0060"
-    },
-    "destination": {
-      "lat": "40.7589",
-      "lng": "-73.9851"
-    },
-    "price": 25.5,
-    "pickupTime": "2024-01-15T10:30:00Z",
-    "createdAt": "2024-01-15T10:00:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride info retrieved successfully",
+	"data": {
+		"_id": "ride_id",
+		"rider": {
+			"name": "John Doe",
+			"email": "john@example.com"
+		},
+		"driver": {
+			"_id": "driver_id",
+			"user": {
+				"name": "Jane Smith",
+				"email": "jane@example.com"
+			},
+			"vehicle": {
+				"name": "Toyota Camry",
+				"model": "2020"
+			},
+			"experience": 5
+		},
+		"interestedDrivers": [
+			{
+				"_id": "interested_driver_id",
+				"user": {
+					"name": "Mike Johnson",
+					"email": "mike@example.com"
+				},
+				"vehicle": {
+					"name": "Honda Accord",
+					"model": "2021"
+				},
+				"experience": 3
+			}
+		],
+		"status": "accepted",
+		"pickupLocation": {
+			"lat": "40.7128",
+			"lng": "-74.0060"
+		},
+		"destination": {
+			"lat": "40.7589",
+			"lng": "-73.9851"
+		},
+		"price": 25.5,
+		"pickupTime": "2024-01-15T10:30:00Z",
+		"createdAt": "2024-01-15T10:00:00Z",
+		"updatedAt": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -1803,11 +1813,10 @@ Delete ride by ID.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride deleted successfully",
-  "data": null
-
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride deleted successfully",
+	"data": null
 }
 ```
 
@@ -1844,55 +1853,55 @@ Get comprehensive rides overview with filtering, sorting, and pagination.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride overview retrieved successfully",
-  "data": {
-    "rides": [
-      {
-        "_id": "ride_id",
-        "rider": {
-          "name": "John Doe",
-          "email": "john@example.com"
-        },
-        "driver": {
-          "user": {
-            "name": "Jane Smith",
-            "email": "jane@example.com"
-          },
-          "vehicle": {
-            "name": "Toyota Camry",
-            "model": "2020"
-          }
-        },
-        "status": "completed",
-        "pickupLocation": {
-          "lat": 23.8103,
-          "lng": 90.4125
-        },
-        "destination": {
-          "lat": 23.7515,
-          "lng": 90.3753
-        },
-        "price": 25.50,
-        "createdAt": "2024-01-15T09:00:00Z",
-        "completedAt": "2024-01-15T09:45:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 150,
-      "pages": 15
-    },
-    "filters": {
-      "status": "completed",
-      "dateRange": {
-        "start": "2024-01-01T00:00:00Z",
-        "end": "2024-01-31T23:59:59Z"
-      }
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride overview retrieved successfully",
+	"data": {
+		"rides": [
+			{
+				"_id": "ride_id",
+				"rider": {
+					"name": "John Doe",
+					"email": "john@example.com"
+				},
+				"driver": {
+					"user": {
+						"name": "Jane Smith",
+						"email": "jane@example.com"
+					},
+					"vehicle": {
+						"name": "Toyota Camry",
+						"model": "2020"
+					}
+				},
+				"status": "completed",
+				"pickupLocation": {
+					"lat": 23.8103,
+					"lng": 90.4125
+				},
+				"destination": {
+					"lat": 23.7515,
+					"lng": 90.3753
+				},
+				"price": 25.5,
+				"createdAt": "2024-01-15T09:00:00Z",
+				"completedAt": "2024-01-15T09:45:00Z"
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 150,
+			"pages": 15
+		},
+		"filters": {
+			"status": "completed",
+			"dateRange": {
+				"start": "2024-01-01T00:00:00Z",
+				"end": "2024-01-31T23:59:59Z"
+			}
+		}
+	}
 }
 ```
 
@@ -1912,39 +1921,39 @@ Get all currently active rides (requested, accepted, in_transit).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Active rides retrieved successfully",
-  "data": [
-    {
-      "_id": "ride_id",
-      "rider": {
-        "name": "John Doe",
-        "phone": "+1234567890"
-      },
-      "driver": {
-        "user": {
-          "name": "Jane Smith",
-          "phone": "+1234567891"
-        }
-      },
-      "status": "in_transit",
-      "pickupLocation": {
-        "lat": 23.8103,
-        "lng": 90.4125
-      },
-      "destination": {
-        "lat": 23.7515,
-        "lng": 90.3753
-      },
-      "price": 25.50,
-      "pickupTime": "2024-01-15T10:30:00Z",
-      "currentLocation": {
-        "lat": 23.8000,
-        "lng": 90.4000
-      }
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Active rides retrieved successfully",
+	"data": [
+		{
+			"_id": "ride_id",
+			"rider": {
+				"name": "John Doe",
+				"phone": "+1234567890"
+			},
+			"driver": {
+				"user": {
+					"name": "Jane Smith",
+					"phone": "+1234567891"
+				}
+			},
+			"status": "in_transit",
+			"pickupLocation": {
+				"lat": 23.8103,
+				"lng": 90.4125
+			},
+			"destination": {
+				"lat": 23.7515,
+				"lng": 90.3753
+			},
+			"price": 25.5,
+			"pickupTime": "2024-01-15T10:30:00Z",
+			"currentLocation": {
+				"lat": 23.8,
+				"lng": 90.4
+			}
+		}
+	]
 }
 ```
 
@@ -1974,32 +1983,32 @@ Get rides with issues (cancelled, long duration, no drivers, disputed).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride issues retrieved successfully",
-  "data": {
-    "issues": [
-      {
-        "_id": "ride_id",
-        "rider": {
-          "name": "John Doe",
-          "email": "john@example.com"
-        },
-        "issueType": "long_duration",
-        "issueDescription": "Ride has been in transit for over 2 hours",
-        "status": "in_transit",
-        "createdAt": "2024-01-15T08:00:00Z",
-        "duration": 7200,
-        "expectedDuration": 1800
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 5,
-      "pages": 1
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride issues retrieved successfully",
+	"data": {
+		"issues": [
+			{
+				"_id": "ride_id",
+				"rider": {
+					"name": "John Doe",
+					"email": "john@example.com"
+				},
+				"issueType": "long_duration",
+				"issueDescription": "Ride has been in transit for over 2 hours",
+				"status": "in_transit",
+				"createdAt": "2024-01-15T08:00:00Z",
+				"duration": 7200,
+				"expectedDuration": 1800
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 5,
+			"pages": 1
+		}
+	}
 }
 ```
 
@@ -2029,37 +2038,37 @@ Get comprehensive ride history for a specific driver.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver ride history retrieved successfully",
-  "data": {
-    "driver": {
-      "name": "Jane Smith",
-      "email": "jane@example.com",
-      "totalRides": 150,
-      "completionRate": 95.5,
-      "averageRating": 4.7
-    },
-    "rides": [
-      {
-        "_id": "ride_id",
-        "rider": {
-          "name": "John Doe"
-        },
-        "status": "completed",
-        "price": 25.50,
-        "rating": 5,
-        "createdAt": "2024-01-15T09:00:00Z",
-        "completedAt": "2024-01-15T09:45:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 150,
-      "pages": 15
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver ride history retrieved successfully",
+	"data": {
+		"driver": {
+			"name": "Jane Smith",
+			"email": "jane@example.com",
+			"totalRides": 150,
+			"completionRate": 95.5,
+			"averageRating": 4.7
+		},
+		"rides": [
+			{
+				"_id": "ride_id",
+				"rider": {
+					"name": "John Doe"
+				},
+				"status": "completed",
+				"price": 25.5,
+				"rating": 5,
+				"createdAt": "2024-01-15T09:00:00Z",
+				"completedAt": "2024-01-15T09:45:00Z"
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 150,
+			"pages": 15
+		}
+	}
 }
 ```
 
@@ -2077,8 +2086,8 @@ Override ride status (admin intervention).
 
 ```json
 {
-  "status": "completed",
-  "reason": "Admin override due to system error"
+	"status": "completed",
+	"reason": "Admin override due to system error"
 }
 ```
 
@@ -2098,19 +2107,19 @@ Override ride status (admin intervention).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride status updated successfully",
-  "data": {
-    "_id": "ride_id",
-    "status": "completed",
-    "adminOverride": {
-      "adminId": "admin_id",
-      "reason": "Admin override due to system error",
-      "timestamp": "2024-01-15T12:00:00Z"
-    },
-    "updatedAt": "2024-01-15T12:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride status updated successfully",
+	"data": {
+		"_id": "ride_id",
+		"status": "completed",
+		"adminOverride": {
+			"adminId": "admin_id",
+			"reason": "Admin override due to system error",
+			"timestamp": "2024-01-15T12:00:00Z"
+		},
+		"updatedAt": "2024-01-15T12:00:00Z"
+	}
 }
 ```
 
@@ -2128,8 +2137,8 @@ Manually assign driver to ride.
 
 ```json
 {
-  "driverId": "driver_object_id",
-  "reason": "Original driver unavailable"
+	"driverId": "driver_object_id",
+	"reason": "Original driver unavailable"
 }
 ```
 
@@ -2149,20 +2158,20 @@ Manually assign driver to ride.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver assigned successfully",
-  "data": {
-    "_id": "ride_id",
-    "driver": "driver_id",
-    "status": "accepted",
-    "adminAssignment": {
-      "adminId": "admin_id",
-      "reason": "Original driver unavailable",
-      "timestamp": "2024-01-15T11:30:00Z"
-    },
-    "pickupTime": "2024-01-15T11:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver assigned successfully",
+	"data": {
+		"_id": "ride_id",
+		"driver": "driver_id",
+		"status": "accepted",
+		"adminAssignment": {
+			"adminId": "admin_id",
+			"reason": "Original driver unavailable",
+			"timestamp": "2024-01-15T11:30:00Z"
+		},
+		"pickupTime": "2024-01-15T11:30:00Z"
+	}
 }
 ```
 
@@ -2180,7 +2189,7 @@ Add internal admin note to ride.
 
 ```json
 {
-  "note": "Customer reported issue with driver behavior. Follow up required."
+	"note": "Customer reported issue with driver behavior. Follow up required."
 }
 ```
 
@@ -2198,19 +2207,19 @@ Add internal admin note to ride.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Admin note added successfully",
-  "data": {
-    "_id": "ride_id",
-    "adminNotes": [
-      {
-        "adminId": "admin_id",
-        "note": "Customer reported issue with driver behavior. Follow up required.",
-        "timestamp": "2024-01-15T11:00:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Admin note added successfully",
+	"data": {
+		"_id": "ride_id",
+		"adminNotes": [
+			{
+				"adminId": "admin_id",
+				"note": "Customer reported issue with driver behavior. Follow up required.",
+				"timestamp": "2024-01-15T11:00:00Z"
+			}
+		]
+	}
 }
 ```
 
@@ -2228,7 +2237,7 @@ Force delete ride (permanent deletion with audit log).
 
 ```json
 {
-  "reason": "Duplicate ride entry created by system error"
+	"reason": "Duplicate ride entry created by system error"
 }
 ```
 
@@ -2248,15 +2257,15 @@ Force delete ride (permanent deletion with audit log).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride force deleted successfully",
-  "data": {
-    "rideId": "ride_id",
-    "deletedBy": "admin_id",
-    "reason": "Duplicate ride entry created by system error",
-    "timestamp": "2024-01-15T13:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride force deleted successfully",
+	"data": {
+		"rideId": "ride_id",
+		"deletedBy": "admin_id",
+		"reason": "Duplicate ride entry created by system error",
+		"timestamp": "2024-01-15T13:00:00Z"
+	}
 }
 ```
 
@@ -2286,12 +2295,12 @@ Initialize payment for a ride using SSLCommerz gateway (Rider only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 201,
-  "message": "Payment initiated successfully",
-  "data": {
-    "paymentUrl": "https://sandbox.sslcommerz.com/gwprocess/v4/gw.php?Q=PWU..."
-  }
+	"success": true,
+	"statusCode": 201,
+	"message": "Payment initiated successfully",
+	"data": {
+		"paymentUrl": "https://sandbox.sslcommerz.com/gwprocess/v4/gw.php?Q=PWU..."
+	}
 }
 ```
 
@@ -2375,10 +2384,10 @@ Validate payment via IPN (Instant Payment Notification) from SSLCommerz.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Payment Validated Successfully",
-  "data": null
+	"success": true,
+	"statusCode": 200,
+	"message": "Payment Validated Successfully",
+	"data": null
 }
 ```
 
@@ -2388,6 +2397,7 @@ Download payment invoice PDF.
 
 **Authentication:** Required (RIDER, DRIVER, admin, super_admin)
 **Authorization:**
+
 - Rider: Can download invoices for their own rides
 - Driver: Can download invoices for rides they completed
 - Admin/Super Admin: Can download any invoice
@@ -2411,10 +2421,10 @@ Download payment invoice PDF.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Invoice download URL retrieved successfully",
-  "data": "https://res.cloudinary.com/.../invoice.pdf"
+	"success": true,
+	"statusCode": 200,
+	"message": "Invoice download URL retrieved successfully",
+	"data": "https://res.cloudinary.com/.../invoice.pdf"
 }
 ```
 
@@ -2433,8 +2443,8 @@ Hold payment after successful capture (System/Admin only).
 
 ```json
 {
-  "rideId": "string",
-  "driverId": "string"
+	"rideId": "string",
+	"driverId": "string"
 }
 ```
 
@@ -2451,14 +2461,14 @@ Hold payment after successful capture (System/Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Payment held successfully",
-  "data": {
-    "paymentId": "string",
-    "status": "held",
-    "heldAt": "2024-01-01T00:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Payment held successfully",
+	"data": {
+		"paymentId": "string",
+		"status": "held",
+		"heldAt": "2024-01-01T00:00:00Z"
+	}
 }
 ```
 
@@ -2477,7 +2487,7 @@ Release held payment to driver after ride completion (System/Admin only).
 
 ```json
 {
-  "rideId": "string"
+	"rideId": "string"
 }
 ```
 
@@ -2495,16 +2505,16 @@ Release held payment to driver after ride completion (System/Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Payment released to driver successfully",
-  "data": {
-    "paymentId": "string",
-    "status": "released",
-    "releasedAt": "2024-01-01T00:00:00Z",
-    "driverId": "string",
-    "amount": 25.00
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Payment released to driver successfully",
+	"data": {
+		"paymentId": "string",
+		"status": "released",
+		"releasedAt": "2024-01-01T00:00:00Z",
+		"driverId": "string",
+		"amount": 25.0
+	}
 }
 ```
 
@@ -2696,21 +2706,24 @@ The Real-Time Location Tracking API provides comprehensive location services inc
 **Connection URL:** `ws://localhost:8000` (or your server URL)
 
 **Authentication:** Include JWT token in handshake auth:
+
 ```javascript
-const socket = io('http://localhost:8000', {
-  auth: {
-    token: 'your_jwt_token_here'
-  }
+const socket = io("http://localhost:8000", {
+	auth: {
+		token: "your_jwt_token_here",
+	},
 });
 ```
 
 **Socket Events:**
 
 #### Client Events
+
 - `join-ride` - Join ride-specific room for real-time updates
 - `track-driver` - Track specific driver location updates
 
 #### Server Events
+
 - `driver-location-update` - Real-time driver location updates
 - `ride-status-update` - Ride status changes
 - `eta-update` - Estimated time of arrival updates
@@ -2728,11 +2741,11 @@ Update driver current location with real-time broadcasting.
 
 ```json
 {
-  "lat": 23.8103,
-  "lng": 90.4125,
-  "accuracy": 10.5,
-  "heading": 45.0,
-  "speed": 15.2
+	"lat": 23.8103,
+	"lng": 90.4125,
+	"accuracy": 10.5,
+	"heading": 45.0,
+	"speed": 15.2
 }
 ```
 
@@ -2755,21 +2768,21 @@ Update driver current location with real-time broadcasting.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Location updated successfully",
-  "data": {
-    "driverId": "driver_id",
-    "location": {
-      "lat": 23.8103,
-      "lng": 90.4125,
-      "accuracy": 10.5,
-      "heading": 45.0,
-      "speed": 15.2,
-      "timestamp": "2024-01-15T10:30:00Z"
-    },
-    "broadcasted": true
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Location updated successfully",
+	"data": {
+		"driverId": "driver_id",
+		"location": {
+			"lat": 23.8103,
+			"lng": 90.4125,
+			"accuracy": 10.5,
+			"heading": 45.0,
+			"speed": 15.2,
+			"timestamp": "2024-01-15T10:30:00Z"
+		},
+		"broadcasted": true
+	}
 }
 ```
 
@@ -2793,23 +2806,23 @@ Get current driver location.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver location retrieved successfully",
-  "data": {
-    "driverId": "driver_id",
-    "location": {
-      "lat": 23.8103,
-      "lng": 90.4125,
-      "accuracy": 10.5,
-      "heading": 45.0,
-      "speed": 15.2,
-      "timestamp": "2024-01-15T10:30:00Z",
-      "address": "Dhaka, Bangladesh"
-    },
-    "isOnline": true,
-    "lastUpdated": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver location retrieved successfully",
+	"data": {
+		"driverId": "driver_id",
+		"location": {
+			"lat": 23.8103,
+			"lng": 90.4125,
+			"accuracy": 10.5,
+			"heading": 45.0,
+			"speed": 15.2,
+			"timestamp": "2024-01-15T10:30:00Z",
+			"address": "Dhaka, Bangladesh"
+		},
+		"isOnline": true,
+		"lastUpdated": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -2835,27 +2848,27 @@ Get ride location history with time filtering.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Location history retrieved successfully",
-  "data": {
-    "rideId": "ride_id",
-    "driverId": "driver_id",
-    "locations": [
-      {
-        "lat": 23.8103,
-        "lng": 90.4125,
-        "timestamp": "2024-01-15T10:30:00Z",
-        "speed": 15.2,
-        "heading": 45.0
-      }
-    ],
-    "total": 150,
-    "timeRange": {
-      "start": "2024-01-15T09:00:00Z",
-      "end": "2024-01-15T10:30:00Z"
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Location history retrieved successfully",
+	"data": {
+		"rideId": "ride_id",
+		"driverId": "driver_id",
+		"locations": [
+			{
+				"lat": 23.8103,
+				"lng": 90.4125,
+				"timestamp": "2024-01-15T10:30:00Z",
+				"speed": 15.2,
+				"heading": 45.0
+			}
+		],
+		"total": 150,
+		"timeRange": {
+			"start": "2024-01-15T09:00:00Z",
+			"end": "2024-01-15T10:30:00Z"
+		}
+	}
 }
 ```
 
@@ -2875,9 +2888,9 @@ Calculate optimal route for a ride using Mapbox Directions API.
 
 ```json
 {
-  "profile": "driving-traffic",
-  "alternatives": false,
-  "steps": true
+	"profile": "driving-traffic",
+	"alternatives": false,
+	"steps": true
 }
 ```
 
@@ -2892,32 +2905,32 @@ Calculate optimal route for a ride using Mapbox Directions API.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Route calculated successfully",
-  "data": {
-    "rideId": "ride_id",
-    "route": {
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [[90.4125, 23.8103], [90.3753, 23.7515]]
-      },
-      "duration": 1800,
-      "distance": 8500,
-      "instructions": [
-        {
-          "text": "Head southeast on Road 1",
-          "distance": 1200,
-          "duration": 180,
-          "type": "turn"
-        }
-      ]
-    },
-    "waypoints": [
-      { "lat": 23.8103, "lng": 90.4125, "name": "Pickup Location" },
-      { "lat": 23.7515, "lng": 90.3753, "name": "Destination" }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Route calculated successfully",
+	"data": {
+		"rideId": "ride_id",
+		"route": {
+			"geometry": {
+				"type": "LineString",
+				"coordinates": [[90.4125, 23.8103], [90.3753, 23.7515]]
+			},
+			"duration": 1800,
+			"distance": 8500,
+			"instructions": [
+				{
+					"text": "Head southeast on Road 1",
+					"distance": 1200,
+					"duration": 180,
+					"type": "turn"
+				}
+			]
+		},
+		"waypoints": [
+			{ "lat": 23.8103, "lng": 90.4125, "name": "Pickup Location" },
+			{ "lat": 23.7515, "lng": 90.3753, "name": "Destination" }
+		]
+	}
 }
 ```
 
@@ -2939,10 +2952,10 @@ Calculate estimated time of arrival from current location.
 
 ```json
 {
-  "currentLocation": {
-    "lat": 23.8000,
-    "lng": 90.4000
-  }
+	"currentLocation": {
+		"lat": 23.8,
+		"lng": 90.4
+	}
 }
 ```
 
@@ -2950,24 +2963,24 @@ Calculate estimated time of arrival from current location.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "ETA calculated successfully",
-  "data": {
-    "rideId": "ride_id",
-    "eta": "2024-01-15T11:15:00Z",
-    "duration": 2700,
-    "distance": 5200,
-    "trafficDelay": 600,
-    "route": {
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [[90.4000, 23.8000], [90.3753, 23.7515]]
-      },
-      "duration": 2700,
-      "distance": 5200
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "ETA calculated successfully",
+	"data": {
+		"rideId": "ride_id",
+		"eta": "2024-01-15T11:15:00Z",
+		"duration": 2700,
+		"distance": 5200,
+		"trafficDelay": 600,
+		"route": {
+			"geometry": {
+				"type": "LineString",
+				"coordinates": [[90.4, 23.8], [90.3753, 23.7515]]
+			},
+			"duration": 2700,
+			"distance": 5200
+		}
+	}
 }
 ```
 
@@ -2990,28 +3003,28 @@ Forward geocoding - convert address to coordinates.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Geocoding results retrieved successfully",
-  "data": {
-    "query": "dhaka university",
-    "results": [
-      {
-        "placeName": "University of Dhaka, Dhaka, Bangladesh",
-        "coordinates": {
-          "lat": 23.7337,
-          "lng": 90.3929
-        },
-        "address": {
-          "street": "Nilkhet Road",
-          "city": "Dhaka",
-          "country": "Bangladesh",
-          "postcode": "1000"
-        },
-        "relevance": 0.95
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Geocoding results retrieved successfully",
+	"data": {
+		"query": "dhaka university",
+		"results": [
+			{
+				"placeName": "University of Dhaka, Dhaka, Bangladesh",
+				"coordinates": {
+					"lat": 23.7337,
+					"lng": 90.3929
+				},
+				"address": {
+					"street": "Nilkhet Road",
+					"city": "Dhaka",
+					"country": "Bangladesh",
+					"postcode": "1000"
+				},
+				"relevance": 0.95
+			}
+		]
+	}
 }
 ```
 
@@ -3032,23 +3045,23 @@ Reverse geocoding - convert coordinates to address.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Address retrieved successfully",
-  "data": {
-    "coordinates": {
-      "lat": 23.8103,
-      "lng": 90.4125
-    },
-    "address": {
-      "placeName": "Motijheel, Dhaka, Bangladesh",
-      "street": "Dilkusha Commercial Area",
-      "city": "Dhaka",
-      "district": "Dhaka",
-      "country": "Bangladesh",
-      "postcode": "1222"
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Address retrieved successfully",
+	"data": {
+		"coordinates": {
+			"lat": 23.8103,
+			"lng": 90.4125
+		},
+		"address": {
+			"placeName": "Motijheel, Dhaka, Bangladesh",
+			"street": "Dilkusha Commercial Area",
+			"city": "Dhaka",
+			"district": "Dhaka",
+			"country": "Bangladesh",
+			"postcode": "1222"
+		}
+	}
 }
 ```
 
@@ -3083,92 +3096,99 @@ Search for points of interest near a location.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Places retrieved successfully",
-  "data": {
-    "center": {
-      "lat": 23.8103,
-      "lng": 90.4125
-    },
-    "places": [
-      {
-        "id": "poi_123",
-        "name": "Shell Gas Station",
-        "type": "gas_station",
-        "coordinates": {
-          "lat": 23.8150,
-          "lng": 90.4100
-        },
-        "address": "123 Motijheel Road, Dhaka",
-        "distance": 550,
-        "rating": 4.2
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Places retrieved successfully",
+	"data": {
+		"center": {
+			"lat": 23.8103,
+			"lng": 90.4125
+		},
+		"places": [
+			{
+				"id": "poi_123",
+				"name": "Shell Gas Station",
+				"type": "gas_station",
+				"coordinates": {
+					"lat": 23.815,
+					"lng": 90.41
+				},
+				"address": "123 Motijheel Road, Dhaka",
+				"distance": 550,
+				"rating": 4.2
+			}
+		]
+	}
 }
 ```
 
 ### WebSocket Event Examples
 
 **Join Ride Room:**
+
 ```javascript
-socket.emit('join-ride', { rideId: 'ride_id' });
+socket.emit("join-ride", { rideId: "ride_id" });
 
 // Server response
-socket.on('joined-ride', (data) => {
-  console.log('Joined ride:', data.rideId);
+socket.on("joined-ride", (data) => {
+	console.log("Joined ride:", data.rideId);
 });
 ```
 
 **Track Driver:**
+
 ```javascript
-socket.emit('track-driver', { driverId: 'driver_id' });
+socket.emit("track-driver", { driverId: "driver_id" });
 
 // Server response
-socket.on('tracking-driver', (data) => {
-  console.log('Tracking driver:', data.driverId);
+socket.on("tracking-driver", (data) => {
+	console.log("Tracking driver:", data.driverId);
 });
 ```
 
 **Receive Location Updates:**
+
 ```javascript
-socket.on('driver-location-update', (data) => {
-  console.log('Driver location:', data.location);
-  // Update map marker
-  updateMapMarker(data.location);
+socket.on("driver-location-update", (data) => {
+	console.log("Driver location:", data.location);
+	// Update map marker
+	updateMapMarker(data.location);
 });
 ```
 
 **Receive Ride Status Updates:**
+
 ```javascript
-socket.on('ride-status-update', (data) => {
-  console.log('Ride status:', data.status);
-  // Update UI
-  updateRideStatus(data.status);
+socket.on("ride-status-update", (data) => {
+	console.log("Ride status:", data.status);
+	// Update UI
+	updateRideStatus(data.status);
 });
 ```
 
 **Receive ETA Updates:**
+
 ```javascript
-socket.on('eta-update', (data) => {
-  console.log('ETA:', data.eta);
-  // Update ETA display
-  updateETADisplay(data.eta);
+socket.on("eta-update", (data) => {
+	console.log("ETA:", data.eta);
+	// Update ETA display
+	updateETADisplay(data.eta);
 });
 ```
 
 **Error Handling:**
+
 ```javascript
-socket.on('error', (error) => {
-  console.error('Socket error:', error);
-  // Handle error appropriately
+socket.on("error", (error) => {
+	console.error("Socket error:", error);
+	// Handle error appropriately
 });
 ```
 
 ### Location Data Models
 
 **Location Schema:**
+
 ```json
 {
   "lat": "number", // Latitude (-90 to 90)
@@ -3183,6 +3203,7 @@ socket.on('error', (error) => {
 ```
 
 **Driver Location Schema:**
+
 ```json
 {
   "_id": "ObjectId",
@@ -3195,6 +3216,7 @@ socket.on('error', (error) => {
 ```
 
 **Location History Schema:**
+
 ```json
 {
   "_id": "ObjectId",
@@ -3206,6 +3228,7 @@ socket.on('error', (error) => {
 ```
 
 **Route Schema:**
+
 ```json
 {
   "_id": "ObjectId",
@@ -3297,29 +3320,29 @@ Get featured 5-star reviews for homepage display.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Featured reviews retrieved successfully",
-  "data": [
-    {
-      "_id": "review_id",
-      "ride": "ride_id",
-      "rider": {
-        "name": "John Doe",
-        "picture": "https://example.com/profile.jpg"
-      },
-      "driver": {
-        "name": "Jane Smith",
-        "vehicle": {
-          "name": "Toyota Camry",
-          "model": "2020"
-        }
-      },
-      "rating": 5,
-      "comment": "Excellent service! Driver was very professional and the ride was smooth.",
-      "createdAt": "2024-01-15T10:30:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Featured reviews retrieved successfully",
+	"data": [
+		{
+			"_id": "review_id",
+			"ride": "ride_id",
+			"rider": {
+				"name": "John Doe",
+				"picture": "https://example.com/profile.jpg"
+			},
+			"driver": {
+				"name": "Jane Smith",
+				"vehicle": {
+					"name": "Toyota Camry",
+					"model": "2020"
+				}
+			},
+			"rating": 5,
+			"comment": "Excellent service! Driver was very professional and the ride was smooth.",
+			"createdAt": "2024-01-15T10:30:00Z"
+		}
+	]
 }
 ```
 
@@ -3344,33 +3367,33 @@ Get reviews created by the authenticated rider.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Rider reviews retrieved successfully",
-  "data": {
-    "reviews": [
-      {
-        "_id": "review_id",
-        "ride": "ride_id",
-        "driver": {
-          "name": "Jane Smith",
-          "vehicle": {
-            "name": "Toyota Camry",
-            "model": "2020"
-          }
-        },
-        "rating": 5,
-        "comment": "Great driver, very safe driving!",
-        "createdAt": "2024-01-15T10:30:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 25,
-      "pages": 3
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Rider reviews retrieved successfully",
+	"data": {
+		"reviews": [
+			{
+				"_id": "review_id",
+				"ride": "ride_id",
+				"driver": {
+					"name": "Jane Smith",
+					"vehicle": {
+						"name": "Toyota Camry",
+						"model": "2020"
+					}
+				},
+				"rating": 5,
+				"comment": "Great driver, very safe driving!",
+				"createdAt": "2024-01-15T10:30:00Z"
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 25,
+			"pages": 3
+		}
+	}
 }
 ```
 
@@ -3394,29 +3417,29 @@ Get review statistics for a specific driver.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver review stats retrieved successfully",
-  "data": {
-    "driverId": "driver_id",
-    "totalReviews": 42,
-    "averageRating": 4.7,
-    "ratingDistribution": {
-      "1": 0,
-      "2": 1,
-      "3": 2,
-      "4": 15,
-      "5": 24
-    },
-    "recentReviews": [
-      {
-        "riderName": "John Doe",
-        "rating": 5,
-        "comment": "Excellent service!",
-        "createdAt": "2024-01-15T10:30:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver review stats retrieved successfully",
+	"data": {
+		"driverId": "driver_id",
+		"totalReviews": 42,
+		"averageRating": 4.7,
+		"ratingDistribution": {
+			"1": 0,
+			"2": 1,
+			"3": 2,
+			"4": 15,
+			"5": 24
+		},
+		"recentReviews": [
+			{
+				"riderName": "John Doe",
+				"rating": 5,
+				"comment": "Excellent service!",
+				"createdAt": "2024-01-15T10:30:00Z"
+			}
+		]
+	}
 }
 ```
 
@@ -3446,30 +3469,30 @@ Get all reviews for a specific driver with pagination.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver reviews retrieved successfully",
-  "data": {
-    "driverId": "driver_id",
-    "reviews": [
-      {
-        "_id": "review_id",
-        "ride": "ride_id",
-        "rider": {
-          "name": "Anonymous Rider"
-        },
-        "rating": 5,
-        "comment": "Very professional driver, highly recommended!",
-        "createdAt": "2024-01-15T10:30:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 42,
-      "pages": 5
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver reviews retrieved successfully",
+	"data": {
+		"driverId": "driver_id",
+		"reviews": [
+			{
+				"_id": "review_id",
+				"ride": "ride_id",
+				"rider": {
+					"name": "Anonymous Rider"
+				},
+				"rating": 5,
+				"comment": "Very professional driver, highly recommended!",
+				"createdAt": "2024-01-15T10:30:00Z"
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 42,
+			"pages": 5
+		}
+	}
 }
 ```
 
@@ -3483,9 +3506,9 @@ Create a new review for a completed ride.
 
 ```json
 {
-  "ride": "ride_object_id",
-  "rating": 5,
-  "comment": "Excellent service! Driver was very professional."
+	"ride": "ride_object_id",
+	"rating": 5,
+	"comment": "Excellent service! Driver was very professional."
 }
 ```
 
@@ -3507,19 +3530,19 @@ Create a new review for a completed ride.
 
 ```json
 {
-  "success": true,
-  "statusCode": 201,
-  "message": "Review created successfully",
-  "data": {
-    "_id": "review_id",
-    "ride": "ride_id",
-    "rider": "rider_id",
-    "driver": "driver_id",
-    "rating": 5,
-    "comment": "Excellent service! Driver was very professional.",
-    "createdAt": "2024-01-15T10:30:00Z",
-    "updatedAt": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 201,
+	"message": "Review created successfully",
+	"data": {
+		"_id": "review_id",
+		"ride": "ride_id",
+		"rider": "rider_id",
+		"driver": "driver_id",
+		"rating": 5,
+		"comment": "Excellent service! Driver was very professional.",
+		"createdAt": "2024-01-15T10:30:00Z",
+		"updatedAt": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -3543,27 +3566,27 @@ Get a specific review by ID.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review retrieved successfully",
-  "data": {
-    "_id": "review_id",
-    "ride": "ride_id",
-    "rider": {
-      "name": "John Doe",
-      "email": "john@example.com"
-    },
-    "driver": {
-      "name": "Jane Smith",
-      "vehicle": {
-        "name": "Toyota Camry",
-        "model": "2020"
-      }
-    },
-    "rating": 5,
-    "comment": "Excellent service!",
-    "createdAt": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Review retrieved successfully",
+	"data": {
+		"_id": "review_id",
+		"ride": "ride_id",
+		"rider": {
+			"name": "John Doe",
+			"email": "john@example.com"
+		},
+		"driver": {
+			"name": "Jane Smith",
+			"vehicle": {
+				"name": "Toyota Camry",
+				"model": "2020"
+			}
+		},
+		"rating": 5,
+		"comment": "Excellent service!",
+		"createdAt": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -3581,8 +3604,8 @@ Update an existing review.
 
 ```json
 {
-  "rating": 4,
-  "comment": "Updated review comment"
+	"rating": 4,
+	"comment": "Updated review comment"
 }
 ```
 
@@ -3602,15 +3625,15 @@ Update an existing review.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review updated successfully",
-  "data": {
-    "_id": "review_id",
-    "rating": 4,
-    "comment": "Updated review comment",
-    "updatedAt": "2024-01-15T11:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Review updated successfully",
+	"data": {
+		"_id": "review_id",
+		"rating": 4,
+		"comment": "Updated review comment",
+		"updatedAt": "2024-01-15T11:00:00Z"
+	}
 }
 ```
 
@@ -3640,10 +3663,10 @@ Delete a review.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review deleted successfully",
-  "data": null
+	"success": true,
+	"statusCode": 200,
+	"message": "Review deleted successfully",
+	"data": null
 }
 ```
 
@@ -3702,9 +3725,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 400,
-  "message": "You already have a pending request"
+	"success": false,
+	"statusCode": 400,
+	"message": "You already have a pending request"
 }
 ```
 
@@ -3712,9 +3735,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 400,
-  "message": "User is not registered as a driver"
+	"success": false,
+	"statusCode": 400,
+	"message": "User is not registered as a driver"
 }
 ```
 
@@ -3722,9 +3745,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 400,
-  "message": "Driver must be approved to update availability"
+	"success": false,
+	"statusCode": 400,
+	"message": "Driver must be approved to update availability"
 }
 ```
 
@@ -3732,9 +3755,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 404,
-  "message": "Driver not found"
+	"success": false,
+	"statusCode": 404,
+	"message": "Driver not found"
 }
 ```
 
@@ -3746,15 +3769,15 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 400,
-  "message": "Validation Error",
-  "errorSources": [
-    {
-      "path": "email",
-      "message": "Invalid email format"
-    }
-  ]
+	"success": false,
+	"statusCode": 400,
+	"message": "Validation Error",
+	"errorSources": [
+		{
+			"path": "email",
+			"message": "Invalid email format"
+		}
+	]
 }
 ```
 
@@ -3762,9 +3785,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 401,
-  "message": "You are not authorized"
+	"success": false,
+	"statusCode": 401,
+	"message": "You are not authorized"
 }
 ```
 
@@ -3772,9 +3795,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 403,
-  "message": "Forbidden access"
+	"success": false,
+	"statusCode": 403,
+	"message": "Forbidden access"
 }
 ```
 
@@ -3782,9 +3805,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 404,
-  "message": "Resource not found"
+	"success": false,
+	"statusCode": 404,
+	"message": "Resource not found"
 }
 ```
 
@@ -3792,9 +3815,9 @@ Delete a review.
 
 ```json
 {
-  "success": false,
-  "statusCode": 500,
-  "message": "Internal server error"
+	"success": false,
+	"statusCode": 500,
+	"message": "Internal server error"
 }
 ```
 
@@ -3897,6 +3920,7 @@ Drivers have availability status that can be updated using the `/drivers/availab
 Base path: /reviews
 
 ### POST /reviews
+
 Create a review for a completed ride (USER only).
 
 Authentication: Required (USER)
@@ -3905,18 +3929,20 @@ Request Body:
 
 ```json
 {
-  "ride": "ride_object_id",
-  "rating": 5,
-  "comment": "Great ride! Very professional."
+	"ride": "ride_object_id",
+	"rating": 5,
+	"comment": "Great ride! Very professional."
 }
 ```
 
 Validation:
+
 - ride: required string (ride ID)
 - rating: integer between 1 and 5
 - comment: optional string, max 500 chars
 
 Business Rules:
+
 - Only the rider who owns the ride can review it
 - Ride must be in status completed
 - Ride must have an assigned driver
@@ -3926,27 +3952,28 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 201,
-  "message": "Review created successfully",
-  "data": {
-    "_id": "review_id",
-    "rider": { "name": "John Doe", "email": "john@example.com" },
-    "driver": {
-      "_id": "driver_id",
-      "user": { "name": "Jane Smith", "email": "jane@example.com" },
-      "vehicle": { "name": "Toyota Camry", "model": "2020" }
-    },
-    "ride": "ride_object_id",
-    "rating": 5,
-    "comment": "Great ride! Very professional.",
-    "createdAt": "2024-01-15T12:00:00Z",
-    "updatedAt": "2024-01-15T12:00:00Z"
-  }
+	"success": true,
+	"statusCode": 201,
+	"message": "Review created successfully",
+	"data": {
+		"_id": "review_id",
+		"rider": { "name": "John Doe", "email": "john@example.com" },
+		"driver": {
+			"_id": "driver_id",
+			"user": { "name": "Jane Smith", "email": "jane@example.com" },
+			"vehicle": { "name": "Toyota Camry", "model": "2020" }
+		},
+		"ride": "ride_object_id",
+		"rating": 5,
+		"comment": "Great ride! Very professional.",
+		"createdAt": "2024-01-15T12:00:00Z",
+		"updatedAt": "2024-01-15T12:00:00Z"
+	}
 }
 ```
 
 ### GET /reviews/featured
+
 Get recent featured five-star reviews (Public access).
 
 Authentication: Not required
@@ -3955,32 +3982,34 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Featured reviews retrieved successfully",
-  "data": [
-    {
-      "_id": "review_id",
-      "rating": 5,
-      "comment": "Fantastic ride!",
-      "createdAt": "2024-01-15T12:00:00Z",
-      "rider": { "name": "John Doe" },
-      "driver": {
-        "_id": "driver_id",
-        "user": { "name": "Jane Smith" },
-        "vehicle": { "name": "Toyota Camry", "model": "2020" }
-      }
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Featured reviews retrieved successfully",
+	"data": [
+		{
+			"_id": "review_id",
+			"rating": 5,
+			"comment": "Fantastic ride!",
+			"createdAt": "2024-01-15T12:00:00Z",
+			"rider": { "name": "John Doe" },
+			"driver": {
+				"_id": "driver_id",
+				"user": { "name": "Jane Smith" },
+				"vehicle": { "name": "Toyota Camry", "model": "2020" }
+			}
+		}
+	]
 }
 ```
 
 ### GET /reviews/driver/:driverId
+
 List reviews for a specific driver with pagination (Public access).
 
 Authentication: Not required
 
 Query Parameters:
+
 - page: optional, default 1
 - limit: optional, default 10
 
@@ -3988,29 +4017,30 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver reviews retrieved successfully",
-  "data": [
-    {
-      "_id": "review_id",
-      "rider": { "name": "John Doe", "email": "john@example.com" },
-      "ride": {
-        "_id": "ride_id",
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "createdAt": "2024-01-15T10:00:00Z"
-      },
-      "rating": 4,
-      "comment": "Smooth and safe ride.",
-      "createdAt": "2024-01-15T12:00:00Z"
-    }
-  ],
-  "meta": { "page": 1, "limit": 10, "total": 25, "totalPage": 3 }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver reviews retrieved successfully",
+	"data": [
+		{
+			"_id": "review_id",
+			"rider": { "name": "John Doe", "email": "john@example.com" },
+			"ride": {
+				"_id": "ride_id",
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"createdAt": "2024-01-15T10:00:00Z"
+			},
+			"rating": 4,
+			"comment": "Smooth and safe ride.",
+			"createdAt": "2024-01-15T12:00:00Z"
+		}
+	],
+	"meta": { "page": 1, "limit": 10, "total": 25, "totalPage": 3 }
 }
 ```
 
 ### GET /reviews/driver/:driverId/stats
+
 Get aggregated review statistics for a driver (Public access).
 
 Authentication: Not required
@@ -4019,23 +4049,25 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver review statistics retrieved successfully",
-  "data": {
-    "averageRating": 4.7,
-    "totalReviews": 53,
-    "ratingDistribution": { "5": 40, "4": 10, "3": 2, "2": 1, "1": 0 }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver review statistics retrieved successfully",
+	"data": {
+		"averageRating": 4.7,
+		"totalReviews": 53,
+		"ratingDistribution": { "5": 40, "4": 10, "3": 2, "2": 1, "1": 0 }
+	}
 }
 ```
 
 ### GET /reviews/my-reviews
+
 Get reviews created by the authenticated USER (paginated).
 
 Authentication: Required (rider)
 
 Query Parameters:
+
 - page: optional, default 1
 - limit: optional, default 10
 
@@ -4043,38 +4075,40 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Your reviews retrieved successfully",
-  "data": [
-    {
-      "_id": "review_id",
-      "driver": {
-        "_id": "driver_id",
-        "user": { "name": "Jane Smith", "email": "jane@example.com" },
-        "vehicle": { "name": "Toyota Camry", "model": "2020" }
-      },
-      "ride": {
-        "_id": "ride_id",
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "createdAt": "2024-01-15T10:00:00Z"
-      },
-      "rating": 5,
-      "comment": "Great ride!",
-      "createdAt": "2024-01-15T12:00:00Z"
-    }
-  ],
-  "meta": { "page": 1, "limit": 10, "total": 7, "totalPage": 1 }
+	"success": true,
+	"statusCode": 200,
+	"message": "Your reviews retrieved successfully",
+	"data": [
+		{
+			"_id": "review_id",
+			"driver": {
+				"_id": "driver_id",
+				"user": { "name": "Jane Smith", "email": "jane@example.com" },
+				"vehicle": { "name": "Toyota Camry", "model": "2020" }
+			},
+			"ride": {
+				"_id": "ride_id",
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"createdAt": "2024-01-15T10:00:00Z"
+			},
+			"rating": 5,
+			"comment": "Great ride!",
+			"createdAt": "2024-01-15T12:00:00Z"
+		}
+	],
+	"meta": { "page": 1, "limit": 10, "total": 7, "totalPage": 1 }
 }
 ```
 
 ### GET /reviews/:id
+
 Get a specific review by ID.
 
 Authentication: Required (rider, driver, admin, super_admin)
 
 Authorization rules:
+
 - USER: can view their own reviews
 - GUIDE: can view reviews where they are the reviewed guide
 - ADMIN/SUPER_ADMIN: can view any review
@@ -4083,26 +4117,27 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review retrieved successfully",
-  "data": {
-    "_id": "review_id",
-    "rider": { "name": "John Doe", "email": "john@example.com" },
-    "driver": {
-      "_id": "driver_id",
-      "user": { "name": "Jane Smith", "email": "jane@example.com" },
-      "vehicle": { "name": "Toyota Camry", "model": "2020" }
-    },
-    "ride": "ride_object_id",
-    "rating": 5,
-    "comment": "Excellent.",
-    "createdAt": "2024-01-15T12:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Review retrieved successfully",
+	"data": {
+		"_id": "review_id",
+		"rider": { "name": "John Doe", "email": "john@example.com" },
+		"driver": {
+			"_id": "driver_id",
+			"user": { "name": "Jane Smith", "email": "jane@example.com" },
+			"vehicle": { "name": "Toyota Camry", "model": "2020" }
+		},
+		"ride": "ride_object_id",
+		"rating": 5,
+		"comment": "Excellent.",
+		"createdAt": "2024-01-15T12:00:00Z"
+	}
 }
 ```
 
 ### PATCH /reviews/:id
+
 Update a review (Rider only; can only update own reviews).
 
 Authentication: Required (rider)
@@ -4111,12 +4146,13 @@ Request Body:
 
 ```json
 {
-  "rating": 4,
-  "comment": "Updating feedback after another ride."
+	"rating": 4,
+	"comment": "Updating feedback after another ride."
 }
 ```
 
 Validation:
+
 - rating: optional integer between 1 and 5
 - comment: optional string, max 500 chars
 
@@ -4124,24 +4160,26 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review updated successfully",
-  "data": {
-    "_id": "review_id",
-    "rating": 4,
-    "comment": "Updating feedback after another ride.",
-    "updatedAt": "2024-01-16T08:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Review updated successfully",
+	"data": {
+		"_id": "review_id",
+		"rating": 4,
+		"comment": "Updating feedback after another ride.",
+		"updatedAt": "2024-01-16T08:00:00Z"
+	}
 }
 ```
 
 ### DELETE /reviews/:id
+
 Delete a review.
 
 Authentication: Required (rider, admin, super_admin)
 
 Authorization rules:
+
 - USER: can delete only their own review
 - ADMIN/SUPER_ADMIN: can delete any review
 
@@ -4149,10 +4187,10 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Review deleted successfully",
-  "data": null
+	"success": true,
+	"statusCode": 200,
+	"message": "Review deleted successfully",
+	"data": null
 }
 ```
 
@@ -4163,11 +4201,13 @@ Response:
 Base path: /rides/admin
 
 ### GET /rides/admin/overview
+
 Get comprehensive rides overview with filtering, sorting, and pagination (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 Query Parameters:
+
 - status: optional, filter by ride status (requested|accepted|in_transit|completed|cancelled)
 - driverId: optional, filter by specific driver ObjectId
 - riderId: optional, filter by specific rider ObjectId
@@ -4182,74 +4222,79 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Rides overview retrieved successfully",
-  "data": {
-    "rides": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "rider": {
-          "_id": "rider_id",
-          "name": "John Doe",
-          "email": "john@example.com",
-          "phone": "+1234567890",
-          "accountStatus": "active"
-        },
-        "driver": {
-          "_id": "driver_id",
-          "user": {
-            "name": "Jane Smith",
-            "email": "jane@example.com",
-            "phone": "+0987654321",
-            "accountStatus": "active"
-          },
-          "vehicle": { "name": "Toyota Camry", "model": "2020" },
-          "experience": 5,
-          "availability": "online",
-          "driverStatus": "approved"
-        },
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "price": 25.50,
-        "pickupTime": "2024-01-15T10:00:00Z",
-        "dropoffTime": "2024-01-15T10:30:00Z",
-        "adminNotes": [
-          {
-            "note": "Manually reviewed by admin",
-            "createdBy": { "name": "Admin User", "email": "admin@gojourny.com" },
-            "createdAt": "2024-01-15T11:00:00Z"
-          }
-        ],
-        "statusHistory": [
-          {
-            "status": "completed",
-            "changedBy": { "name": "John Doe", "email": "john@example.com" },
-            "changedAt": "2024-01-15T10:30:00Z",
-            "reason": "Ride completed successfully"
-          }
-        ],
-        "createdAt": "2024-01-15T09:00:00Z",
-        "updatedAt": "2024-01-15T10:30:00Z"
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 150,
-      "totalPages": 15
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Rides overview retrieved successfully",
+	"data": {
+		"rides": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"rider": {
+					"_id": "rider_id",
+					"name": "John Doe",
+					"email": "john@example.com",
+					"phone": "+1234567890",
+					"accountStatus": "active"
+				},
+				"driver": {
+					"_id": "driver_id",
+					"user": {
+						"name": "Jane Smith",
+						"email": "jane@example.com",
+						"phone": "+0987654321",
+						"accountStatus": "active"
+					},
+					"vehicle": { "name": "Toyota Camry", "model": "2020" },
+					"experience": 5,
+					"availability": "online",
+					"driverStatus": "approved"
+				},
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"price": 25.5,
+				"pickupTime": "2024-01-15T10:00:00Z",
+				"dropoffTime": "2024-01-15T10:30:00Z",
+				"adminNotes": [
+					{
+						"note": "Manually reviewed by admin",
+						"createdBy": {
+							"name": "Admin User",
+							"email": "admin@gojourny.com"
+						},
+						"createdAt": "2024-01-15T11:00:00Z"
+					}
+				],
+				"statusHistory": [
+					{
+						"status": "completed",
+						"changedBy": { "name": "John Doe", "email": "john@example.com" },
+						"changedAt": "2024-01-15T10:30:00Z",
+						"reason": "Ride completed successfully"
+					}
+				],
+				"createdAt": "2024-01-15T09:00:00Z",
+				"updatedAt": "2024-01-15T10:30:00Z"
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 150,
+			"totalPages": 15
+		}
+	}
 }
 ```
 
 ### GET /analytics/admin/analytics
+
 Get comprehensive ride analytics and insights (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 Query Parameters:
+
 - startDate: optional, analyze data from this date (ISO string)
 - endDate: optional, analyze data until this date (ISO string)
 - period: optional, grouping period (daily|weekly|monthly|yearly, default: monthly)
@@ -4258,47 +4303,48 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride analytics retrieved successfully",
-  "data": {
-    "statusDistribution": [
-      { "_id": "completed", "count": 120 },
-      { "_id": "cancelled", "count": 15 },
-      { "_id": "requested", "count": 8 },
-      { "_id": "accepted", "count": 5 },
-      { "_id": "in_transit", "count": 2 }
-    ],
-    "revenueAnalytics": {
-      "totalRevenue": 3250.75,
-      "totalRides": 120,
-      "averageRidePrice": 27.09
-    },
-    "trendData": [
-      {
-        "_id": { "year": 2024, "month": 1 },
-        "totalRides": 150,
-        "completedRides": 120,
-        "cancelledRides": 15,
-        "totalRevenue": 3250.75
-      }
-    ],
-    "topDrivers": [
-      {
-        "_id": "driver_id",
-        "totalRides": 25,
-        "completedRides": 24,
-        "totalEarnings": 650.00,
-        "completionRate": 96.0,
-        "driverName": "Jane Smith",
-        "driverEmail": "jane@example.com"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride analytics retrieved successfully",
+	"data": {
+		"statusDistribution": [
+			{ "_id": "completed", "count": 120 },
+			{ "_id": "cancelled", "count": 15 },
+			{ "_id": "requested", "count": 8 },
+			{ "_id": "accepted", "count": 5 },
+			{ "_id": "in_transit", "count": 2 }
+		],
+		"revenueAnalytics": {
+			"totalRevenue": 3250.75,
+			"totalRides": 120,
+			"averageRidePrice": 27.09
+		},
+		"trendData": [
+			{
+				"_id": { "year": 2024, "month": 1 },
+				"totalRides": 150,
+				"completedRides": 120,
+				"cancelledRides": 15,
+				"totalRevenue": 3250.75
+			}
+		],
+		"topDrivers": [
+			{
+				"_id": "driver_id",
+				"totalRides": 25,
+				"completedRides": 24,
+				"totalEarnings": 650.0,
+				"completionRate": 96.0,
+				"driverName": "Jane Smith",
+				"driverEmail": "jane@example.com"
+			}
+		]
+	}
 }
 ```
 
 ### GET /rides/admin/active
+
 Get all currently active rides (requested, accepted, in_transit) (Admin only).
 
 Authentication: Required (admin, super_admin)
@@ -4307,41 +4353,52 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Active rides retrieved successfully",
-  "data": [
-    {
-      "_id": "ride_id",
-      "status": "in_transit",
-      "rider": { "name": "John Doe", "email": "john@example.com", "phone": "+1234567890" },
-      "driver": {
-        "user": { "name": "Jane Smith", "email": "jane@example.com", "phone": "+0987654321" },
-        "vehicle": { "name": "Toyota Camry", "model": "2020" },
-        "experience": 5,
-        "availability": "online"
-      },
-      "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-      "destination": { "lat": "40.7589", "lng": "-73.9851" },
-      "price": 25.50,
-      "pickupTime": "2024-01-15T10:00:00Z",
-      "createdAt": "2024-01-15T09:00:00Z"
-    }
-  ]
+	"success": true,
+	"statusCode": 200,
+	"message": "Active rides retrieved successfully",
+	"data": [
+		{
+			"_id": "ride_id",
+			"status": "in_transit",
+			"rider": {
+				"name": "John Doe",
+				"email": "john@example.com",
+				"phone": "+1234567890"
+			},
+			"driver": {
+				"user": {
+					"name": "Jane Smith",
+					"email": "jane@example.com",
+					"phone": "+0987654321"
+				},
+				"vehicle": { "name": "Toyota Camry", "model": "2020" },
+				"experience": 5,
+				"availability": "online"
+			},
+			"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+			"destination": { "lat": "40.7589", "lng": "-73.9851" },
+			"price": 25.5,
+			"pickupTime": "2024-01-15T10:00:00Z",
+			"createdAt": "2024-01-15T09:00:00Z"
+		}
+	]
 }
 ```
 
 ### GET /rides/admin/issues
+
 Get rides with potential issues for admin review (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 Query Parameters:
+
 - issueType: optional, filter by issue type (cancelled|long_duration|no_driver|disputed)
 - page: optional, page number (default: 1)
 - limit: optional, items per page (default: 10)
 
 Issue Types:
+
 - cancelled: rides that were cancelled
 - long_duration: rides in requested status for >30 minutes
 - no_driver: rides with no interested drivers after 15 minutes
@@ -4351,49 +4408,59 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride issues retrieved successfully",
-  "data": {
-    "issues": [
-      {
-        "_id": "ride_id",
-        "status": "requested",
-        "rider": { "name": "John Doe", "email": "john@example.com", "phone": "+1234567890" },
-        "driver": null,
-        "interestedDrivers": [],
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "price": 25.50,
-        "createdAt": "2024-01-15T08:30:00Z",
-        "adminNotes": [
-          {
-            "note": "No drivers available in area",
-            "createdBy": { "name": "Admin User", "email": "admin@gojourny.com" },
-            "createdAt": "2024-01-15T09:00:00Z"
-          }
-        ]
-      }
-    ],
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 5,
-      "totalPages": 1
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride issues retrieved successfully",
+	"data": {
+		"issues": [
+			{
+				"_id": "ride_id",
+				"status": "requested",
+				"rider": {
+					"name": "John Doe",
+					"email": "john@example.com",
+					"phone": "+1234567890"
+				},
+				"driver": null,
+				"interestedDrivers": [],
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"price": 25.5,
+				"createdAt": "2024-01-15T08:30:00Z",
+				"adminNotes": [
+					{
+						"note": "No drivers available in area",
+						"createdBy": {
+							"name": "Admin User",
+							"email": "admin@gojourny.com"
+						},
+						"createdAt": "2024-01-15T09:00:00Z"
+					}
+				]
+			}
+		],
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 5,
+			"totalPages": 1
+		}
+	}
 }
 ```
 
 ### GET /rides/admin/driver/:driverId/history
+
 Get comprehensive ride history for a specific driver (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 URL Parameters:
+
 - driverId: Driver ObjectId
 
 Query Parameters:
+
 - page: optional, page number (default: 1)
 - limit: optional, items per page (default: 10)
 - status: optional, filter by ride status
@@ -4402,57 +4469,64 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver ride history retrieved successfully",
-  "data": {
-    "rides": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "rider": { "name": "John Doe", "email": "john@example.com", "phone": "+1234567890" },
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "price": 25.50,
-        "pickupTime": "2024-01-15T10:00:00Z",
-        "dropoffTime": "2024-01-15T10:30:00Z",
-        "createdAt": "2024-01-15T09:00:00Z"
-      }
-    ],
-    "stats": {
-      "totalRides": 45,
-      "completedRides": 42,
-      "cancelledRides": 2,
-      "totalEarnings": 1150.25
-    },
-    "pagination": {
-      "page": 1,
-      "limit": 10,
-      "total": 45,
-      "totalPages": 5
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver ride history retrieved successfully",
+	"data": {
+		"rides": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"rider": {
+					"name": "John Doe",
+					"email": "john@example.com",
+					"phone": "+1234567890"
+				},
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"price": 25.5,
+				"pickupTime": "2024-01-15T10:00:00Z",
+				"dropoffTime": "2024-01-15T10:30:00Z",
+				"createdAt": "2024-01-15T09:00:00Z"
+			}
+		],
+		"stats": {
+			"totalRides": 45,
+			"completedRides": 42,
+			"cancelledRides": 2,
+			"totalEarnings": 1150.25
+		},
+		"pagination": {
+			"page": 1,
+			"limit": 10,
+			"total": 45,
+			"totalPages": 5
+		}
+	}
 }
 ```
 
 ### PATCH /rides/admin/:id/status
+
 Override ride status with admin intervention (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 URL Parameters:
+
 - id: Ride ObjectId
 
 Request Body:
 
 ```json
 {
-  "status": "completed",
-  "reason": "Manual completion due to payment issue resolution"
+	"status": "completed",
+	"reason": "Manual completion due to payment issue resolution"
 }
 ```
 
 Validation:
+
 - status: required, must be valid RideStatusEnum
 - reason: required, 1-500 characters explaining the intervention
 
@@ -4460,48 +4534,52 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride status updated successfully",
-  "data": {
-    "_id": "ride_id",
-    "status": "completed",
-    "rider": { "name": "John Doe", "email": "john@example.com" },
-    "driver": {
-      "user": { "name": "Jane Smith", "email": "jane@example.com" },
-      "vehicle": { "name": "Toyota Camry", "model": "2020" },
-      "experience": 5
-    },
-    "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-    "destination": { "lat": "40.7589", "lng": "-73.9851" },
-    "price": 25.50,
-    "updatedAt": "2024-01-15T11:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride status updated successfully",
+	"data": {
+		"_id": "ride_id",
+		"status": "completed",
+		"rider": { "name": "John Doe", "email": "john@example.com" },
+		"driver": {
+			"user": { "name": "Jane Smith", "email": "jane@example.com" },
+			"vehicle": { "name": "Toyota Camry", "model": "2020" },
+			"experience": 5
+		},
+		"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+		"destination": { "lat": "40.7589", "lng": "-73.9851" },
+		"price": 25.5,
+		"updatedAt": "2024-01-15T11:00:00Z"
+	}
 }
 ```
 
 ### PATCH /rides/admin/:id/assign-driver
+
 Manually assign driver to ride (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 URL Parameters:
+
 - id: Ride ObjectId
 
 Request Body:
 
 ```json
 {
-  "driverId": "driver_object_id",
-  "reason": "Assigned due to system malfunction in driver matching"
+	"driverId": "driver_object_id",
+	"reason": "Assigned due to system malfunction in driver matching"
 }
 ```
 
 Validation:
+
 - driverId: required, valid ObjectId of approved driver
 - reason: required, 1-500 characters explaining the manual assignment
 
 Business Rules:
+
 - Driver must be approved and have active account status
 - Driver cannot be assigned to another active ride
 - Ride status will be automatically changed to 'accepted'
@@ -4511,88 +4589,94 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver assigned successfully",
-  "data": {
-    "_id": "ride_id",
-    "status": "accepted",
-    "rider": { "name": "John Doe", "email": "john@example.com" },
-    "driver": {
-      "user": { "name": "Jane Smith", "email": "jane@example.com" },
-      "vehicle": { "name": "Toyota Camry", "model": "2020" },
-      "experience": 5
-    },
-    "pickupTime": "2024-01-15T11:00:00Z",
-    "updatedAt": "2024-01-15T11:00:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver assigned successfully",
+	"data": {
+		"_id": "ride_id",
+		"status": "accepted",
+		"rider": { "name": "John Doe", "email": "john@example.com" },
+		"driver": {
+			"user": { "name": "Jane Smith", "email": "jane@example.com" },
+			"vehicle": { "name": "Toyota Camry", "model": "2020" },
+			"experience": 5
+		},
+		"pickupTime": "2024-01-15T11:00:00Z",
+		"updatedAt": "2024-01-15T11:00:00Z"
+	}
 }
 ```
 
 ### PATCH /rides/admin/:id/note
+
 Add internal admin note to ride (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 URL Parameters:
+
 - id: Ride ObjectId
 
 Request Body:
 
 ```json
 {
-  "note": "Customer called regarding pickup location clarification. Issue resolved."
+	"note": "Customer called regarding pickup location clarification. Issue resolved."
 }
 ```
 
 Validation:
+
 - note: required, 1-1000 characters
 
 Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Admin note added successfully",
-  "data": {
-    "_id": "ride_id",
-    "status": "accepted",
-    "rider": { "name": "John Doe", "email": "john@example.com" },
-    "driver": {
-      "user": { "name": "Jane Smith", "email": "jane@example.com" },
-      "vehicle": { "name": "Toyota Camry", "model": "2020" },
-      "experience": 5
-    },
-    "adminNotes": [
-      {
-        "note": "Customer called regarding pickup location clarification. Issue resolved.",
-        "createdBy": { "name": "Admin User", "email": "admin@gojourny.com" },
-        "createdAt": "2024-01-15T11:30:00Z"
-      }
-    ],
-    "updatedAt": "2024-01-15T11:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Admin note added successfully",
+	"data": {
+		"_id": "ride_id",
+		"status": "accepted",
+		"rider": { "name": "John Doe", "email": "john@example.com" },
+		"driver": {
+			"user": { "name": "Jane Smith", "email": "jane@example.com" },
+			"vehicle": { "name": "Toyota Camry", "model": "2020" },
+			"experience": 5
+		},
+		"adminNotes": [
+			{
+				"note": "Customer called regarding pickup location clarification. Issue resolved.",
+				"createdBy": { "name": "Admin User", "email": "admin@gojourny.com" },
+				"createdAt": "2024-01-15T11:30:00Z"
+			}
+		],
+		"updatedAt": "2024-01-15T11:30:00Z"
+	}
 }
 ```
 
 ### DELETE /rides/admin/:id/force-delete
+
 Permanently delete ride with audit logging (Admin only).
 
 Authentication: Required (admin, super_admin)
 
 URL Parameters:
+
 - id: Ride ObjectId
 
 Request Body:
 
 ```json
 {
-  "reason": "Data privacy request - customer account deletion"
+	"reason": "Data privacy request - customer account deletion"
 }
 ```
 
 Validation:
+
 - reason: required, 1-500 characters explaining why permanent deletion is necessary
 
 Warning: This operation is irreversible and should be used with extreme caution.
@@ -4601,21 +4685,21 @@ Response:
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride permanently deleted",
-  "data": {
-    "message": "Ride permanently deleted",
-    "deletedRide": {
-      "id": "ride_id",
-      "status": "completed",
-      "rider": "rider_id",
-      "driver": "driver_id",
-      "deletedBy": "admin_user_id",
-      "deletedAt": "2024-01-15T12:00:00Z",
-      "reason": "Data privacy request - customer account deletion"
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride permanently deleted",
+	"data": {
+		"message": "Ride permanently deleted",
+		"deletedRide": {
+			"id": "ride_id",
+			"status": "completed",
+			"rider": "rider_id",
+			"driver": "driver_id",
+			"deletedBy": "admin_user_id",
+			"deletedAt": "2024-01-15T12:00:00Z",
+			"reason": "Data privacy request - customer account deletion"
+		}
+	}
 }
 ```
 
@@ -4680,34 +4764,36 @@ Update driver location in real-time.
 **Rate Limit:** 30 updates per minute
 
 **Request Body:**
+
 ```json
 {
-  "lat": 23.8103,
-  "lng": 90.4125,
-  "accuracy": 10.5,
-  "heading": 45.0,
-  "speed": 15.2
+	"lat": 23.8103,
+	"lng": 90.4125,
+	"accuracy": 10.5,
+	"heading": 45.0,
+	"speed": 15.2
 }
 ```
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Location updated successfully",
-  "data": {
-    "driverId": "driver_id",
-    "location": {
-      "lat": 23.8103,
-      "lng": 90.4125,
-      "accuracy": 10.5,
-      "heading": 45.0,
-      "speed": 15.2,
-      "timestamp": "2024-01-15T10:30:00Z"
-    },
-    "broadcasted": true
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Location updated successfully",
+	"data": {
+		"driverId": "driver_id",
+		"location": {
+			"lat": 23.8103,
+			"lng": 90.4125,
+			"accuracy": 10.5,
+			"heading": 45.0,
+			"speed": 15.2,
+			"timestamp": "2024-01-15T10:30:00Z"
+		},
+		"broadcasted": true
+	}
 }
 ```
 
@@ -4719,28 +4805,30 @@ Get current driver location.
 
 **Authentication:** Required (RIDER, DRIVER, admin, super_admin)
 **Query Parameters:**
+
 - `rideId` (optional): Required for rider access
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver location retrieved successfully",
-  "data": {
-    "driverId": "driver_id",
-    "location": {
-      "lat": 23.8103,
-      "lng": 90.4125,
-      "accuracy": 10.5,
-      "heading": 45.0,
-      "speed": 15.2,
-      "timestamp": "2024-01-15T10:30:00Z",
-      "address": "Dhaka, Bangladesh"
-    },
-    "isOnline": true,
-    "lastUpdated": "2024-01-15T10:30:00Z"
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver location retrieved successfully",
+	"data": {
+		"driverId": "driver_id",
+		"location": {
+			"lat": 23.8103,
+			"lng": 90.4125,
+			"accuracy": 10.5,
+			"heading": 45.0,
+			"speed": 15.2,
+			"timestamp": "2024-01-15T10:30:00Z",
+			"address": "Dhaka, Bangladesh"
+		},
+		"isOnline": true,
+		"lastUpdated": "2024-01-15T10:30:00Z"
+	}
 }
 ```
 
@@ -4752,34 +4840,36 @@ Get ride location history for replay functionality.
 
 **Authentication:** Required (RIDER, DRIVER, admin, super_admin)
 **Query Parameters:**
+
 - `startTime` (optional): ISO date string, default: 24 hours ago
 - `endTime` (optional): ISO date string, default: now
 - `limit` (optional): Number, default: 100, max: 1000
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Location history retrieved successfully",
-  "data": {
-    "rideId": "ride_id",
-    "driverId": "driver_id",
-    "locations": [
-      {
-        "lat": 23.8103,
-        "lng": 90.4125,
-        "timestamp": "2024-01-15T10:30:00Z",
-        "speed": 15.2,
-        "heading": 45.0
-      }
-    ],
-    "total": 150,
-    "timeRange": {
-      "start": "2024-01-15T09:00:00Z",
-      "end": "2024-01-15T10:30:00Z"
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Location history retrieved successfully",
+	"data": {
+		"rideId": "ride_id",
+		"driverId": "driver_id",
+		"locations": [
+			{
+				"lat": 23.8103,
+				"lng": 90.4125,
+				"timestamp": "2024-01-15T10:30:00Z",
+				"speed": 15.2,
+				"heading": 45.0
+			}
+		],
+		"total": 150,
+		"timeRange": {
+			"start": "2024-01-15T09:00:00Z",
+			"end": "2024-01-15T10:30:00Z"
+		}
+	}
 }
 ```
 
@@ -4792,43 +4882,45 @@ Calculate optimal route for a ride.
 **Authentication:** Required (RIDER, DRIVER, admin, super_admin)
 
 **Request Body:**
+
 ```json
 {
-  "profile": "driving-traffic",
-  "alternatives": false,
-  "steps": true
+	"profile": "driving-traffic",
+	"alternatives": false,
+	"steps": true
 }
 ```
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Route calculated successfully",
-  "data": {
-    "rideId": "ride_id",
-    "route": {
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [[90.4125, 23.8103], [90.3753, 23.7515]]
-      },
-      "duration": 1800,
-      "distance": 8500,
-      "instructions": [
-        {
-          "text": "Head southeast on Road 1",
-          "distance": 1200,
-          "duration": 180,
-          "type": "turn"
-        }
-      ]
-    },
-    "waypoints": [
-      { "lat": 23.8103, "lng": 90.4125, "name": "Pickup Location" },
-      { "lat": 23.7515, "lng": 90.3753, "name": "Destination" }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Route calculated successfully",
+	"data": {
+		"rideId": "ride_id",
+		"route": {
+			"geometry": {
+				"type": "LineString",
+				"coordinates": [[90.4125, 23.8103], [90.3753, 23.7515]]
+			},
+			"duration": 1800,
+			"distance": 8500,
+			"instructions": [
+				{
+					"text": "Head southeast on Road 1",
+					"distance": 1200,
+					"duration": 180,
+					"type": "turn"
+				}
+			]
+		},
+		"waypoints": [
+			{ "lat": 23.8103, "lng": 90.4125, "name": "Pickup Location" },
+			{ "lat": 23.7515, "lng": 90.3753, "name": "Destination" }
+		]
+	}
 }
 ```
 
@@ -4849,36 +4941,38 @@ Calculate estimated time of arrival.
 **Authentication:** Required (RIDER, DRIVER, admin, super_admin)
 
 **Request Body:**
+
 ```json
 {
-  "currentLocation": {
-    "lat": 23.8000,
-    "lng": 90.4000
-  }
+	"currentLocation": {
+		"lat": 23.8,
+		"lng": 90.4
+	}
 }
 ```
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "ETA calculated successfully",
-  "data": {
-    "rideId": "ride_id",
-    "eta": "2024-01-15T11:15:00Z",
-    "duration": 2700,
-    "distance": 5200,
-    "trafficDelay": 600,
-    "route": {
-      "geometry": {
-        "type": "LineString",
-        "coordinates": [[90.4000, 23.8000], [90.3753, 23.7515]]
-      },
-      "duration": 2700,
-      "distance": 5200
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "ETA calculated successfully",
+	"data": {
+		"rideId": "ride_id",
+		"eta": "2024-01-15T11:15:00Z",
+		"duration": 2700,
+		"distance": 5200,
+		"trafficDelay": 600,
+		"route": {
+			"geometry": {
+				"type": "LineString",
+				"coordinates": [[90.4, 23.8], [90.3753, 23.7515]]
+			},
+			"duration": 2700,
+			"distance": 5200
+		}
+	}
 }
 ```
 
@@ -4891,36 +4985,38 @@ Forward geocoding - convert address to coordinates.
 **Authentication:** Required (all roles)
 **Rate Limit:** 10 requests per minute
 **Query Parameters:**
+
 - `query`: Search term (required)
 - `limit`: Number of results (optional, default: 5, max: 10)
 - `country`: Country code filter (optional)
 - `bbox`: Bounding box for search area (optional)
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Geocoding results retrieved successfully",
-  "data": {
-    "query": "dhaka university",
-    "results": [
-      {
-        "placeName": "University of Dhaka, Dhaka, Bangladesh",
-        "coordinates": {
-          "lat": 23.7337,
-          "lng": 90.3929
-        },
-        "address": {
-          "street": "Nilkhet Road",
-          "city": "Dhaka",
-          "country": "Bangladesh",
-          "postcode": "1000"
-        },
-        "relevance": 0.95
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Geocoding results retrieved successfully",
+	"data": {
+		"query": "dhaka university",
+		"results": [
+			{
+				"placeName": "University of Dhaka, Dhaka, Bangladesh",
+				"coordinates": {
+					"lat": 23.7337,
+					"lng": 90.3929
+				},
+				"address": {
+					"street": "Nilkhet Road",
+					"city": "Dhaka",
+					"country": "Bangladesh",
+					"postcode": "1000"
+				},
+				"relevance": 0.95
+			}
+		]
+	}
 }
 ```
 
@@ -4933,29 +5029,31 @@ Reverse geocoding - convert coordinates to address.
 **Authentication:** Required (all roles)
 **Rate Limit:** 10 requests per minute
 **Query Parameters:**
+
 - `lat`: Latitude (required)
 - `lng`: Longitude (required)
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Address retrieved successfully",
-  "data": {
-    "coordinates": {
-      "lat": 23.8103,
-      "lng": 90.4125
-    },
-    "address": {
-      "placeName": "Motijheel, Dhaka, Bangladesh",
-      "street": "Dilkusha Commercial Area",
-      "city": "Dhaka",
-      "district": "Dhaka",
-      "country": "Bangladesh",
-      "postcode": "1222"
-    }
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Address retrieved successfully",
+	"data": {
+		"coordinates": {
+			"lat": 23.8103,
+			"lng": 90.4125
+		},
+		"address": {
+			"placeName": "Motijheel, Dhaka, Bangladesh",
+			"street": "Dilkusha Commercial Area",
+			"city": "Dhaka",
+			"district": "Dhaka",
+			"country": "Bangladesh",
+			"postcode": "1222"
+		}
+	}
 }
 ```
 
@@ -4968,6 +5066,7 @@ Search for points of interest nearby.
 **Authentication:** Required (all roles)
 **Rate Limit:** 20 requests per minute
 **Query Parameters:**
+
 - `lat`: Latitude (required)
 - `lng`: Longitude (required)
 - `type`: POI type (gas_station, restaurant, hospital, pharmacy, atm, bank, hotel, parking)
@@ -4975,31 +5074,32 @@ Search for points of interest nearby.
 - `limit`: Number of results (optional, default: 10, max: 50)
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Places retrieved successfully",
-  "data": {
-    "center": {
-      "lat": 23.8103,
-      "lng": 90.4125
-    },
-    "places": [
-      {
-        "id": "poi_123",
-        "name": "Shell Gas Station",
-        "type": "gas_station",
-        "coordinates": {
-          "lat": 23.8150,
-          "lng": 90.4100
-        },
-        "address": "123 Motijheel Road, Dhaka",
-        "distance": 550,
-        "rating": 4.2
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Places retrieved successfully",
+	"data": {
+		"center": {
+			"lat": 23.8103,
+			"lng": 90.4125
+		},
+		"places": [
+			{
+				"id": "poi_123",
+				"name": "Shell Gas Station",
+				"type": "gas_station",
+				"coordinates": {
+					"lat": 23.815,
+					"lng": 90.41
+				},
+				"address": "123 Motijheel Road, Dhaka",
+				"distance": 550,
+				"rating": 4.2
+			}
+		]
+	}
 }
 ```
 
@@ -5010,33 +5110,37 @@ Search for points of interest nearby.
 **Connection URL:** `ws://your-server-url/socket.io`
 
 **Authentication:** Include JWT token in handshake
+
 ```javascript
-const socket = io('http://localhost:8000', {
-  auth: {
-    token: 'your_jwt_token_here'
-  }
+const socket = io("http://localhost:8000", {
+	auth: {
+		token: "your_jwt_token_here",
+	},
 });
 ```
 
 **Client Events:**
+
 - `join-ride` - Join ride-specific room
 - `track-driver` - Track specific driver location updates
 
 **Server Events:**
+
 - `driver-location-update` - Real-time driver location updates
 - `ride-status-update` - Ride status changes
 - `eta-update` - Estimated time of arrival updates
 - `error` - Error notifications
 
 **Example Usage:**
+
 ```javascript
 // Join ride room
-socket.emit('join-ride', { rideId: 'ride_id' });
+socket.emit("join-ride", { rideId: "ride_id" });
 
 // Receive location updates
-socket.on('driver-location-update', (data) => {
-  console.log('Driver location:', data.location);
-  updateMapMarker(data.location);
+socket.on("driver-location-update", (data) => {
+	console.log("Driver location:", data.location);
+	updateMapMarker(data.location);
 });
 ```
 
@@ -5061,77 +5165,80 @@ Get comprehensive analytics for the authenticated rider.
 **Authentication:** Required (RIDER)
 
 **Query Parameters:**
+
 - `startDate` (optional): ISO date string for filtering data from this date
 - `endDate` (optional): ISO date string for filtering data until this date
 - `period` (optional): Grouping period for trends (daily|weekly|monthly|yearly, default: monthly)
 
 **Response:**
+
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Rider analytics retrieved successfully",
-  "data": {
-    "overview": {
-      "totalRides": 45,
-      "completedRides": 42,
-      "cancelledRides": 3,
-      "totalSpent": 1250.75,
-      "averageRideCost": 29.78,
-      "completionRate": 93.33
-    },
-    "spendingTrends": [
-      {
-        "_id": { "year": 2024, "month": 1 },
-        "totalSpent": 1250.75,
-        "rideCount": 45,
-        "averageCost": 27.79
-      }
-    ],
-    "favoriteLocations": {
-      "pickupLocations": [
-        {
-          "location": { "lat": "40.7128", "lng": "-74.0060" },
-          "count": 12
-        }
-      ],
-      "destinationLocations": [
-        {
-          "location": { "lat": "40.7589", "lng": "-73.9851" },
-          "count": 8
-        }
-      ]
-    },
-    "driverRatings": {
-      "averageRating": 4.7,
-      "totalReviews": 42,
-      "ratingDistribution": { "5": 30, "4": 8, "3": 3, "2": 1, "1": 0 },
-      "recentReviews": [
-        {
-          "driverName": "Jane Smith",
-          "rating": 5,
-          "comment": "Excellent service!",
-          "createdAt": "2024-01-15T12:00:00Z"
-        }
-      ]
-    },
-    "rideHistory": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "price": 25.50,
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "driverName": "Jane Smith",
-        "createdAt": "2024-01-15T10:00:00Z",
-        "completedAt": "2024-01-15T10:30:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Rider analytics retrieved successfully",
+	"data": {
+		"overview": {
+			"totalRides": 45,
+			"completedRides": 42,
+			"cancelledRides": 3,
+			"totalSpent": 1250.75,
+			"averageRideCost": 29.78,
+			"completionRate": 93.33
+		},
+		"spendingTrends": [
+			{
+				"_id": { "year": 2024, "month": 1 },
+				"totalSpent": 1250.75,
+				"rideCount": 45,
+				"averageCost": 27.79
+			}
+		],
+		"favoriteLocations": {
+			"pickupLocations": [
+				{
+					"location": { "lat": "40.7128", "lng": "-74.0060" },
+					"count": 12
+				}
+			],
+			"destinationLocations": [
+				{
+					"location": { "lat": "40.7589", "lng": "-73.9851" },
+					"count": 8
+				}
+			]
+		},
+		"driverRatings": {
+			"averageRating": 4.7,
+			"totalReviews": 42,
+			"ratingDistribution": { "5": 30, "4": 8, "3": 3, "2": 1, "1": 0 },
+			"recentReviews": [
+				{
+					"driverName": "Jane Smith",
+					"rating": 5,
+					"comment": "Excellent service!",
+					"createdAt": "2024-01-15T12:00:00Z"
+				}
+			]
+		},
+		"rideHistory": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"price": 25.5,
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"driverName": "Jane Smith",
+				"createdAt": "2024-01-15T10:00:00Z",
+				"completedAt": "2024-01-15T10:30:00Z"
+			}
+		]
+	}
 }
 ```
 
 **Business Rules:**
+
 - Only returns data for rides requested by the authenticated user
 - Spending calculations only include completed rides
 - Favorite locations are determined by frequency of use
@@ -5139,6 +5246,7 @@ Get comprehensive analytics for the authenticated rider.
 - Ride history is limited to the last 20 rides
 
 **Error Responses:**
+
 - `401 Unauthorized`: User not authenticated
 - `403 Forbidden`: User does not have RIDER role
 
@@ -5156,19 +5264,19 @@ Get overview statistics for the admin dashboard.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Overview stats retrieved successfully",
-  "data": {
-    "totalUsers": 1250,
-    "totalDrivers": 85,
-    "totalRides": 3200,
-    "totalRevenue": 45678.50,
-    "activeDrivers": 42,
-    "completedRides": 2890,
-    "pendingRides": 156,
-    "cancelledRides": 154
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Overview stats retrieved successfully",
+	"data": {
+		"totalUsers": 1250,
+		"totalDrivers": 85,
+		"totalRides": 3200,
+		"totalRevenue": 45678.5,
+		"activeDrivers": 42,
+		"completedRides": 2890,
+		"pendingRides": 156,
+		"cancelledRides": 154
+	}
 }
 ```
 
@@ -5182,28 +5290,28 @@ Get driver analytics and statistics.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver analytics retrieved successfully",
-  "data": {
-    "driversByStatus": {
-      "pending": 12,
-      "approved": 65,
-      "rejected": 8
-    },
-    "driversByAvailability": {
-      "online": 42,
-      "offline": 43
-    },
-    "topDriversByRides": [
-      {
-        "driverId": "driver_id_1",
-        "driverName": "John Smith",
-        "totalRides": 145,
-        "earnings": 2890.50
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver analytics retrieved successfully",
+	"data": {
+		"driversByStatus": {
+			"pending": 12,
+			"approved": 65,
+			"rejected": 8
+		},
+		"driversByAvailability": {
+			"online": 42,
+			"offline": 43
+		},
+		"topDriversByRides": [
+			{
+				"driverId": "driver_id_1",
+				"driverName": "John Smith",
+				"totalRides": 145,
+				"earnings": 2890.5
+			}
+		]
+	}
 }
 ```
 
@@ -5217,24 +5325,21 @@ Get ride analytics and statistics.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Ride analytics retrieved successfully",
-  "data": {
-    "ridesByStatus": {
-      "requested": 45,
-      "accepted": 23,
-      "in_transit": 12,
-      "completed": 2890,
-      "cancelled": 154
-    },
-    "ridesByTimeOfDay": [
-      { "hour": 0, "count": 5 },
-      { "hour": 1, "count": 2 }
-    ],
-    "averageRidePrice": 14.25,
-    "totalDistance": 45678.5
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Ride analytics retrieved successfully",
+	"data": {
+		"ridesByStatus": {
+			"requested": 45,
+			"accepted": 23,
+			"in_transit": 12,
+			"completed": 2890,
+			"cancelled": 154
+		},
+		"ridesByTimeOfDay": [{ "hour": 0, "count": 5 }, { "hour": 1, "count": 2 }],
+		"averageRidePrice": 14.25,
+		"totalDistance": 45678.5
+	}
 }
 ```
 
@@ -5245,6 +5350,7 @@ Get revenue trend data over time.
 **Authentication:** Required (admin, super_admin)
 
 **Query Parameters:**
+
 - `period` (optional): 'daily' | 'weekly' | 'monthly' (default: 'daily')
 - `days` (optional): number (default: 30)
 
@@ -5252,21 +5358,17 @@ Get revenue trend data over time.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Revenue trend retrieved successfully",
-  "data": {
-    "daily": [
-      { "date": "2024-01-01", "value": 1250.50 },
-      { "date": "2024-01-02", "value": 1340.75 }
-    ],
-    "weekly": [
-      { "date": "2024-01-01", "value": 8750.25 }
-    ],
-    "monthly": [
-      { "date": "2024-01-01", "value": 36500.75 }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Revenue trend retrieved successfully",
+	"data": {
+		"daily": [
+			{ "date": "2024-01-01", "value": 1250.5 },
+			{ "date": "2024-01-02", "value": 1340.75 }
+		],
+		"weekly": [{ "date": "2024-01-01", "value": 8750.25 }],
+		"monthly": [{ "date": "2024-01-01", "value": 36500.75 }]
+	}
 }
 ```
 
@@ -5281,6 +5383,7 @@ Get comprehensive analytics for the authenticated driver.
 **Authentication:** Required (DRIVER)
 
 **Query Parameters:**
+
 - `startDate` (optional): ISO date string
 - `endDate` (optional): ISO date string
 - `period` (optional): 'daily' | 'weekly' | 'monthly' | 'yearly' (default: 'monthly')
@@ -5289,52 +5392,52 @@ Get comprehensive analytics for the authenticated driver.
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Driver analytics retrieved successfully",
-  "data": {
-    "overview": {
-      "totalRides": 45,
-      "completedRides": 42,
-      "cancelledRides": 3,
-      "totalEarnings": 750.00,
-      "averageRideEarnings": 17.86,
-      "completionRate": 93.33
-    },
-    "earningsTrends": [
-      {
-        "_id": { "year": 2024, "month": 1 },
-        "totalEarnings": 750.00,
-        "rideCount": 45,
-        "averageEarnings": 16.67
-      }
-    ],
-    "riderRatings": {
-      "averageRating": 4.7,
-      "totalReviews": 42,
-      "ratingDistribution": { "5": 24, "4": 15, "3": 2, "2": 1, "1": 0 },
-      "recentReviews": [
-        {
-          "riderName": "John Doe",
-          "rating": 5,
-          "comment": "Great driver, very professional!",
-          "createdAt": "2024-01-15T10:30:00Z"
-        }
-      ]
-    },
-    "rideHistory": [
-      {
-        "_id": "ride_id",
-        "status": "completed",
-        "price": 25.50,
-        "pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
-        "destination": { "lat": "40.7589", "lng": "-73.9851" },
-        "riderName": "John Doe",
-        "createdAt": "2024-01-15T09:00:00Z",
-        "completedAt": "2024-01-15T09:45:00Z"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Driver analytics retrieved successfully",
+	"data": {
+		"overview": {
+			"totalRides": 45,
+			"completedRides": 42,
+			"cancelledRides": 3,
+			"totalEarnings": 750.0,
+			"averageRideEarnings": 17.86,
+			"completionRate": 93.33
+		},
+		"earningsTrends": [
+			{
+				"_id": { "year": 2024, "month": 1 },
+				"totalEarnings": 750.0,
+				"rideCount": 45,
+				"averageEarnings": 16.67
+			}
+		],
+		"riderRatings": {
+			"averageRating": 4.7,
+			"totalReviews": 42,
+			"ratingDistribution": { "5": 24, "4": 15, "3": 2, "2": 1, "1": 0 },
+			"recentReviews": [
+				{
+					"riderName": "John Doe",
+					"rating": 5,
+					"comment": "Great driver, very professional!",
+					"createdAt": "2024-01-15T10:30:00Z"
+				}
+			]
+		},
+		"rideHistory": [
+			{
+				"_id": "ride_id",
+				"status": "completed",
+				"price": 25.5,
+				"pickupLocation": { "lat": "40.7128", "lng": "-74.0060" },
+				"destination": { "lat": "40.7589", "lng": "-73.9851" },
+				"riderName": "John Doe",
+				"createdAt": "2024-01-15T09:00:00Z",
+				"completedAt": "2024-01-15T09:45:00Z"
+			}
+		]
+	}
 }
 ```
 
@@ -5349,6 +5452,7 @@ Get comprehensive ride analytics and insights (Admin only).
 **Authentication:** Required (admin, super_admin)
 
 **Query Parameters:**
+
 - `startDate`: ISO date string (optional)
 - `endDate`: ISO date string (optional)
 - `period`: 'daily' | 'weekly' | 'monthly' | 'yearly' (optional, default: 'monthly')
@@ -5357,38 +5461,36 @@ Get comprehensive ride analytics and insights (Admin only).
 
 ```json
 {
-  "success": true,
-  "statusCode": 200,
-  "message": "Analytics retrieved successfully",
-  "data": {
-    "statusDistribution": [
-      { "_id": "completed", "count": 150 }
-    ],
-    "revenueAnalytics": {
-      "totalRevenue": 2500.50,
-      "totalRides": 150,
-      "averageRidePrice": 16.67
-    },
-    "trendData": [
-      {
-        "_id": { "year": 2024, "month": 1 },
-        "totalRides": 45,
-        "completedRides": 42,
-        "cancelledRides": 3,
-        "totalRevenue": 750.00
-      }
-    ],
-    "topDrivers": [
-      {
-        "totalRides": 25,
-        "completedRides": 24,
-        "totalEarnings": 400.00,
-        "completionRate": 96.0,
-        "driverName": "Jane Smith",
-        "driverEmail": "jane@example.com"
-      }
-    ]
-  }
+	"success": true,
+	"statusCode": 200,
+	"message": "Analytics retrieved successfully",
+	"data": {
+		"statusDistribution": [{ "_id": "completed", "count": 150 }],
+		"revenueAnalytics": {
+			"totalRevenue": 2500.5,
+			"totalRides": 150,
+			"averageRidePrice": 16.67
+		},
+		"trendData": [
+			{
+				"_id": { "year": 2024, "month": 1 },
+				"totalRides": 45,
+				"completedRides": 42,
+				"cancelledRides": 3,
+				"totalRevenue": 750.0
+			}
+		],
+		"topDrivers": [
+			{
+				"totalRides": 25,
+				"completedRides": 24,
+				"totalEarnings": 400.0,
+				"completionRate": 96.0,
+				"driverName": "Jane Smith",
+				"driverEmail": "jane@example.com"
+			}
+		]
+	}
 }
 ```
 
@@ -5410,6 +5512,7 @@ Get comprehensive ride analytics and insights (Admin only).
 ### Complete Ride Booking Flow
 
 #### 1. User Registration & Authentication
+
 ```bash
 # Register new user
 POST /api/v1/auth/register
@@ -5437,6 +5540,7 @@ POST /api/v1/auth/login
 ```
 
 #### 2. Driver Registration Flow
+
 ```bash
 # Register as driver (after login)
 PATCH /api/v1/drivers/register
@@ -5453,6 +5557,7 @@ GET /api/v1/drivers/profile
 ```
 
 #### 3. Ride Request & Matching
+
 ```bash
 # Request a ride
 POST /api/v1/rides/request
@@ -5473,6 +5578,7 @@ GET /api/v1/rides
 ```
 
 #### 4. Driver Interest & Acceptance
+
 ```bash
 # Driver shows interest (as driver)
 PATCH /api/v1/rides/interested/{rideId}
@@ -5485,6 +5591,7 @@ PATCH /api/v1/rides/accept/{rideId}
 ```
 
 #### 5. Payment Processing
+
 ```bash
 # Initiate payment (after ride completion)
 POST /api/v1/payment/init-payment/{rideId}
@@ -5496,6 +5603,7 @@ GET /api/v1/payment/invoice/{paymentId}
 ### Admin Management Scenarios
 
 #### Managing Drivers
+
 ```bash
 # Get all drivers
 GET /api/v1/drivers
@@ -5514,6 +5622,7 @@ PATCH /api/v1/drivers/availability
 ```
 
 #### System Analytics
+
 ```bash
 # Get admin overview
 GET /api/v1/analytics/admin/overview
@@ -5528,6 +5637,7 @@ GET /api/v1/analytics/admin/revenue-trend?period=monthly&days=90
 ### Location Services Usage
 
 #### Real-time Tracking
+
 ```bash
 # Update driver location
 POST /api/v1/location/drivers/location
@@ -5544,6 +5654,7 @@ GET /api/v1/location/drivers/location/{driverId}
 ```
 
 #### Route Planning
+
 ```bash
 # Calculate route
 POST /api/v1/location/rides/{rideId}/route
@@ -5566,6 +5677,7 @@ POST /api/v1/location/rides/{rideId}/eta
 ### Review System
 
 #### Creating Reviews
+
 ```bash
 # Create review after ride completion
 POST /api/v1/reviews
@@ -5582,6 +5694,7 @@ GET /api/v1/reviews/my-reviews
 ### Error Handling Examples
 
 #### Authentication Errors
+
 ```json
 // 401 Unauthorized
 {
@@ -5599,6 +5712,7 @@ GET /api/v1/reviews/my-reviews
 ```
 
 #### Validation Errors
+
 ```json
 // 400 Bad Request
 {
@@ -5619,6 +5733,7 @@ GET /api/v1/reviews/my-reviews
 ```
 
 #### Business Logic Errors
+
 ```json
 // Ride already has driver
 {
@@ -5642,6 +5757,7 @@ GET /api/v1/reviews/my-reviews
 ### Request/Response Patterns
 
 1. **Consistent Response Format**: All endpoints return data in the standard format:
+
    ```json
    {
      "success": boolean,

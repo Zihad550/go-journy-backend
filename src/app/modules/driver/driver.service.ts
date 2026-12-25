@@ -63,9 +63,13 @@ async function update_profile(
 	if (payload.experience !== undefined)
 		updateDoc.experience = payload.experience;
 
-	return await Driver.findOneAndUpdate({ _id: userExists.driver }, updateDoc, {
-		new: true,
-	}).populate("user", "name email isActive");
+	return await Driver.findOneAndUpdate(
+		{ _id: use_object_id(userExists.driver) },
+		updateDoc,
+		{
+			returnDocument: "after",
+		},
+	).populate("user", "name email isActive");
 }
 
 async function get_drivers() {
@@ -85,7 +89,7 @@ async function manage_driver_register(
 				driverStatus: DriverStatusEnum.REJECTED,
 				availability: AvailabilityEnum.OFFLINE,
 			},
-			{ new: true },
+			{ returnDocument: "after" },
 		);
 	}
 
@@ -95,7 +99,7 @@ async function manage_driver_register(
 			driverStatus: DriverStatusEnum.APPROVED,
 			availability: AvailabilityEnum.ONLINE,
 		},
-		{ new: true },
+		{ returnDocument: "after" },
 	).populate("user", "_id name email");
 
 	if (!updatedDriver) throw new AppError(status.NOT_FOUND, "Driver not found!");
@@ -158,10 +162,9 @@ async function get_profile(user: IJwtPayload) {
 	}
 
 	// Get driver profile with populated user data
-	const driver = await Driver.findOne({ _id: userExists.driver }).populate(
-		"user",
-		"name email phone isActive",
-	);
+	const driver = await Driver.findOne({
+		_id: use_object_id(userExists.driver),
+	}).populate("user", "name email phone isActive");
 
 	if (!driver) throw new AppError(status.NOT_FOUND, "Driver not found");
 
@@ -184,7 +187,9 @@ async function update_availability(
 	}
 
 	// Check if driver is approved
-	const driver = await Driver.findOne({ _id: userExists.driver });
+	const driver = await Driver.findOne({
+		_id: use_object_id(userExists.driver),
+	});
 	if (!driver) throw new AppError(status.NOT_FOUND, "Driver not found");
 
 	if (driver.driverStatus !== DriverStatusEnum.APPROVED) {
@@ -196,9 +201,9 @@ async function update_availability(
 
 	// Update driver availability
 	const updatedDriver = await Driver.findOneAndUpdate(
-		{ _id: userExists.driver },
+		{ _id: use_object_id(userExists.driver) },
 		{ availability: payload.availability },
-		{ new: true },
+		{ returnDocument: "after" },
 	).populate("user", "name email");
 
 	return updatedDriver;

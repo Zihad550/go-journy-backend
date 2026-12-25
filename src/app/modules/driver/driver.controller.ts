@@ -37,7 +37,7 @@ const get_drivers = catchAsync(async (_req, res) => {
 	});
 });
 
-const manage_driver_register = catchAsync(async (req, res) => {
+const manage_driver_register = catchAsync<{ id: string }>(async (req, res) => {
 	const id = req.params.id;
 	const data = await DriverServices.manage_driver_register(id, req.body);
 	sendResponse(res, {
@@ -60,7 +60,7 @@ const get_driver_earnings = catchAsync(async (req, res) => {
 	});
 });
 
-const delete_driver_by_id = catchAsync(async (req, res) => {
+const delete_driver_by_id = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await DriverServices.delete_driver_by_id(req.params.id);
 	sendResponse(res, {
 		data,

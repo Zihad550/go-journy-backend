@@ -1,7 +1,9 @@
 import axios from "axios";
 import type IJwtPayload from "../../interfaces/jwt.interface";
 import { use_object_id } from "../../utils/use-object-id";
+import { DriverStatusEnum } from "../driver/driver.interface";
 import Driver from "../driver/driver.model";
+import { RideStatusEnum } from "../ride/ride.interface";
 import Ride from "../ride/ride.model";
 import { RoleEnum } from "../user/user.interface";
 import { LocationError } from "./location.errors";
@@ -36,7 +38,7 @@ async function update_driver_location(
 	// Find driver
 	const driver = await Driver.findOne({
 		user: user.id,
-		driverStatus: "approved",
+		driverStatus: DriverStatusEnum.APPROVED,
 	});
 
 	if (!driver) {
@@ -61,13 +63,13 @@ async function update_driver_location(
 			isOnline: true,
 			rideId: undefined, // Will be set if driver has active ride
 		},
-		{ upsert: true, new: true },
+		{ upsert: true, returnDocument: "after" },
 	);
 
 	// If driver has an active ride, store location in history
 	const activeRide = await Ride.findOne({
 		driver: driver._id,
-		status: { $in: ["accepted", "in_transit"] },
+		status: { $in: [RideStatusEnum.Accepted, RideStatusEnum.InTransit] },
 	});
 
 	if (activeRide) {
@@ -272,7 +274,7 @@ async function calculate_route(
 
 		await Route.findOneAndUpdate({ rideId: ride._id }, routeDoc, {
 			upsert: true,
-			new: true,
+			returnDocument: "after",
 		});
 
 		return {

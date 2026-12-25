@@ -3,6 +3,7 @@ import jwt from "jsonwebtoken";
 import { type Socket, Server as SocketIOServer } from "socket.io";
 import env from "../../../env";
 import { use_object_id } from "../../utils/use-object-id";
+import { RideStatusEnum } from "../ride/ride.interface";
 import Ride from "../ride/ride.model";
 import { RoleEnum } from "../user/user.interface";
 
@@ -128,7 +129,9 @@ class SocketService {
 						const activeRide = await Ride.findOne({
 							rider: use_object_id(socket.userId),
 							driver: use_object_id(driverId),
-							status: { $in: ["accepted", "in_transit"] },
+							status: {
+								$in: [RideStatusEnum.Accepted, RideStatusEnum.InTransit],
+							},
 						});
 
 						if (!activeRide) {

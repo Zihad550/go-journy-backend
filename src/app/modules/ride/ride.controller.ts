@@ -17,7 +17,7 @@ const requestRide = catchAsync(async (req, res) => {
 	});
 });
 
-const cancelRide = catchAsync(async (req, res) => {
+const cancelRide = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.cancelRide(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -30,7 +30,7 @@ const cancelRide = catchAsync(async (req, res) => {
 	});
 });
 
-const getRideInfo = catchAsync(async (req, res) => {
+const getRideInfo = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.getRideInfo(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -44,7 +44,7 @@ const getRideInfo = catchAsync(async (req, res) => {
 	});
 });
 
-const manageRideStatus = catchAsync(async (req, res) => {
+const manageRideStatus = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.manageRideStatus(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -70,7 +70,7 @@ const getRides = catchAsync(async (req, res) => {
 	});
 });
 
-const showInterest = catchAsync(async (req, res) => {
+const showInterest = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.showInterest(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -83,7 +83,7 @@ const showInterest = catchAsync(async (req, res) => {
 	});
 });
 
-const acceptDriver = catchAsync(async (req, res) => {
+const acceptDriver = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.acceptDriver(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -98,7 +98,7 @@ const acceptDriver = catchAsync(async (req, res) => {
 	});
 });
 
-const deleteRideById = catchAsync(async (req, res) => {
+const deleteRideById = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await RideServices.deleteRideById(req.params.id);
 	sendResponse(res, {
 		data,

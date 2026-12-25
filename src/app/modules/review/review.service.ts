@@ -1,4 +1,5 @@
 import status from "http-status";
+import { Types } from "mongoose";
 import AppError from "../../errors/app.error";
 import type IJwtPayload from "../../interfaces/jwt.interface";
 import { use_object_id } from "../../utils/use-object-id";
@@ -11,9 +12,16 @@ import type { IReviewStats } from "./review.interface";
 import Review from "./review.model";
 
 async function createReview(payload: Partial<IReview>, user: IJwtPayload) {
+	const rideId =
+		payload.ride instanceof Types.ObjectId
+			? payload.ride
+			: typeof payload.ride === "object" && payload.ride !== null
+				? payload.ride._id
+				: payload.ride;
+
 	// Verify the ride exists and belongs to the rider
 	const ride = await Ride.findOne({
-		_id: payload.ride,
+		_id: rideId,
 		rider: use_object_id(user.id),
 	}).populate("driver");
 
@@ -126,7 +134,7 @@ async function updateReview(
 	}
 
 	const updatedReview = await Review.findByIdAndUpdate(reviewId, payload, {
-		new: true,
+		returnDocument: "after",
 	})
 		.populate("rider", "name email")
 		.populate("driver", "user vehicle")

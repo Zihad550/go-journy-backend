@@ -17,43 +17,47 @@ const update_driver_location = catchAsync(async (req, res) => {
 	});
 });
 
-const get_driver_location = catchAsync(async (req, res) => {
-	const { driverId } = req.params;
-	const { rideId } = req.query;
-	const data = await LocationServices.get_driver_location(
-		req.user as IJwtPayload,
-		driverId,
-		rideId as string,
-	);
-	sendResponse(res, {
-		data,
-		statusCode: status.OK,
-		success: true,
-		message: "Driver location retrieved successfully",
-	});
-});
+const get_driver_location = catchAsync<{ driverId: string }>(
+	async (req, res) => {
+		const { driverId } = req.params;
+		const { rideId } = req.query;
+		const data = await LocationServices.get_driver_location(
+			req.user as IJwtPayload,
+			driverId,
+			rideId as string,
+		);
+		sendResponse(res, {
+			data,
+			statusCode: status.OK,
+			success: true,
+			message: "Driver location retrieved successfully",
+		});
+	},
+);
 
-const get_ride_location_history = catchAsync(async (req, res) => {
-	const { rideId } = req.params;
-	const { startTime, endTime, limit } = req.query;
+const get_ride_location_history = catchAsync<{ rideId: string }>(
+	async (req, res) => {
+		const { rideId } = req.params;
+		const { startTime, endTime, limit } = req.query;
 
-	const data = await LocationServices.get_ride_location_history(
-		req.user as IJwtPayload,
-		rideId,
-		startTime ? new Date(startTime as string) : undefined,
-		endTime ? new Date(endTime as string) : undefined,
-		limit ? parseInt(limit as string, 10) : undefined,
-	);
+		const data = await LocationServices.get_ride_location_history(
+			req.user as IJwtPayload,
+			rideId,
+			startTime ? new Date(startTime as string) : undefined,
+			endTime ? new Date(endTime as string) : undefined,
+			limit ? parseInt(limit as string, 10) : undefined,
+		);
 
-	sendResponse(res, {
-		data,
-		statusCode: status.OK,
-		success: true,
-		message: "Location history retrieved successfully",
-	});
-});
+		sendResponse(res, {
+			data,
+			statusCode: status.OK,
+			success: true,
+			message: "Location history retrieved successfully",
+		});
+	},
+);
 
-const calculate_route = catchAsync(async (req, res) => {
+const calculate_route = catchAsync<{ rideId: string }>(async (req, res) => {
 	const { rideId } = req.params;
 	const data = await LocationServices.calculate_route(
 		req.user as IJwtPayload,
@@ -68,7 +72,7 @@ const calculate_route = catchAsync(async (req, res) => {
 	});
 });
 
-const get_stored_route = catchAsync(async (req, res) => {
+const get_stored_route = catchAsync<{ rideId: string }>(async (req, res) => {
 	const { rideId } = req.params;
 	const data = await LocationServices.get_stored_route(
 		req.user as IJwtPayload,
@@ -82,7 +86,7 @@ const get_stored_route = catchAsync(async (req, res) => {
 	});
 });
 
-const calculate_eta = catchAsync(async (req, res) => {
+const calculate_eta = catchAsync<{ rideId: string }>(async (req, res) => {
 	const { rideId } = req.params;
 	const data = await LocationServices.calculate_eta(
 		req.user as IJwtPayload,

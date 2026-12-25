@@ -5,7 +5,7 @@ import sendResponse from "../../utils/send-response";
 import { IsActive } from "./user.interface";
 import { UserServices } from "./user.service";
 
-const blockUser = catchAsync(async (req, res) => {
+const blockUser = catchAsync<{ id: string }>(async (req, res) => {
 	const { status: userStatus } = req.query;
 	const targetStatus =
 		userStatus === "blocked"
@@ -51,7 +51,7 @@ const updateProfile = catchAsync(async (req, res) => {
 	});
 });
 
-const updateUserById = catchAsync(async (req, res) => {
+const updateUserById = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await UserServices.update_user_by_id(
 		req.user as IJwtPayload,
 		req.params.id,
@@ -75,7 +75,7 @@ const getUsers = catchAsync(async (req, res) => {
 	});
 });
 
-const deleteUserById = catchAsync(async (req, res) => {
+const deleteUserById = catchAsync<{ id: string }>(async (req, res) => {
 	const data = await UserServices.delete_user_by_id(req.params.id);
 	sendResponse(res, {
 		data,
